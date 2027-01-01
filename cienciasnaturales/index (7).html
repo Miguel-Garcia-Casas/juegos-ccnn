@@ -15,8 +15,6 @@
       align-items: center;
       min-height: 100vh;
     }
-
-    /* BARRA SUPERIOR */
     .top-bar {
       width: 100%;
       background: #0f172a;
@@ -27,26 +25,23 @@
       align-items: center;
       font-size: 0.9rem;
     }
-
-    /* PORTADA ONLINE */
     #screen-loader {
-      margin-top: 30px;
+      margin: 20px auto 30px auto;
       background: #0f172a;
       border: 1px solid #1e293b;
-      padding: 32px;
+      padding: 26px 28px;
       border-radius: 14px;
-      max-width: 720px;
+      max-width: 740px;
       width: 92%;
       text-align: center;
       box-shadow: 0 15px 35px rgba(0,0,0,0.7);
     }
-
     .topic-selector-box {
       background: rgba(56, 189, 248, 0.08);
       border: 1.5px solid #38bdf8;
       border-radius: 12px;
-      padding: 18px 20px;
-      margin: 18px 0;
+      padding: 16px 18px;
+      margin: 16px 0;
       text-align: left;
     }
     .topic-selector-box label {
@@ -54,12 +49,26 @@
       font-weight: bold;
       color: #bae6fd;
       margin-bottom: 8px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+    }
+    #topicFilter {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 0.96rem;
+      border-radius: 8px;
+      border: 1.5px solid #0284c7;
+      background: #020617;
+      color: #fff;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    #topicFilter:focus {
+      border-color: #38bdf8;
     }
     #topicSelect {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
+      padding: 6px;
+      font-size: 0.98rem;
       border-radius: 8px;
       border: 2px solid #0284c7;
       background: #020617;
@@ -67,10 +76,16 @@
       outline: none;
       cursor: pointer;
     }
-    #topicSelect:focus {
-      border-color: #38bdf8;
+    #topicSelect option {
+      padding: 8px 10px;
+      border-radius: 5px;
+      margin-bottom: 2px;
     }
-
+    #topicSelect option:checked {
+      background: #0284c7;
+      color: #fff;
+      font-weight: bold;
+    }
     .status-banner {
       border-radius: 10px;
       padding: 12px 16px;
@@ -92,7 +107,6 @@
       border-color: #22c55e;
       color: #86efac;
     }
-
     .local-fallback {
       display: none;
       margin: 14px 0;
@@ -120,14 +134,13 @@
       font-size: 0.9rem;
     }
     .btn-local:hover { background: #b45309; }
-
     .btn-play {
       display: inline-block;
       background: #10b981;
       color: #fff;
       font-weight: bold;
       font-size: 1.15rem;
-      padding: 15px 38px;
+      padding: 14px 36px;
       border-radius: 10px;
       border: none;
       cursor: pointer;
@@ -144,32 +157,26 @@
       box-shadow: none;
       cursor: not-allowed;
     }
-
     .intro-story {
-      margin-top: 20px;
-      padding: 16px 20px;
+      margin-top: 18px;
+      padding: 15px 18px;
       background: rgba(15, 23, 42, 0.85);
       border-left: 4px solid #38bdf8;
       border-radius: 8px;
       color: #e2e8f0;
-      font-size: 0.96rem;
-      line-height: 1.6;
+      font-size: 0.95rem;
+      line-height: 1.55;
       text-align: left;
     }
-    .intro-story strong {
-      color: #38bdf8;
-    }
-
+    .intro-story strong { color: #38bdf8; }
     .copyright-footer {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid #1e293b;
       font-size: 0.88rem;
       color: #94a3b8;
       letter-spacing: 0.4px;
     }
-
-    /* CONTENEDORES DE PANTALLAS */
     .game-screen {
       display: none;
       width: 100%;
@@ -178,7 +185,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .scene-container {
       position: relative;
       width: 100%;
@@ -191,10 +197,8 @@
       background-position: center;
       background-repeat: no-repeat;
     }
-
-    /* ================= PANTALLA 1: FONDO MARINO ================= */
     #scene-1 {
-      background-image: url('./submarino%20volveremos.jpg'), linear-gradient(180deg, #bae6fd 0%, #38bdf8 11%, #0284c7 13%, #0369a1 35%, #0c4a6e 65%, #082f49 88%, #0f172a 100%);
+      background-image: url('./submarino%20volveremos.jpg'), url('../submarino%20volveremos.jpg'), linear-gradient(180deg, #bae6fd 0%, #38bdf8 11%, #0284c7 13%, #0369a1 35%, #0c4a6e 65%, #082f49 88%, #0f172a 100%);
     }
     .waypoint {
       position: absolute;
@@ -222,12 +226,9 @@
       z-index: 10;
       mix-blend-mode: multiply;
     }
-
-    /* ================= PANTALLA 2: 4 ARCHIPIÉLAGOS ================= */
     #scene-2 {
-      background-image: url('./archipielagos.jpg'), radial-gradient(circle at center, #0369a1 0%, #0c4a6e 60%, #082f49 100%);
+      background-image: url('./archipielagos.jpg'), url('../archipielagos.jpg'), radial-gradient(circle at center, #0369a1 0%, #0c4a6e 60%, #082f49 100%);
     }
-
     .arch-label {
       position: absolute;
       background: rgba(2, 6, 23, 0.84);
@@ -241,7 +242,6 @@
       letter-spacing: 0.5px;
       z-index: 5;
     }
-
     .island-hotspot {
       position: absolute;
       width: 64px;
@@ -255,7 +255,6 @@
       z-index: 15;
       transition: transform 0.2s;
     }
-
     .island-badge {
       background: rgba(15, 23, 42, 0.85);
       border: 1.5px solid rgba(250, 204, 21, 0.75);
@@ -268,10 +267,7 @@
       white-space: nowrap;
       pointer-events: none;
     }
-
-    .island-hotspot.selectable {
-      cursor: pointer;
-    }
+    .island-hotspot.selectable { cursor: pointer; }
     .island-hotspot.selectable .island-badge {
       background: rgba(15, 23, 42, 0.96);
       border: 2px solid #facc15;
@@ -285,17 +281,13 @@
       background: rgba(234, 179, 8, 0.4);
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.95);
     }
-
-    .island-hotspot.discarded {
-      pointer-events: none;
-    }
+    .island-hotspot.discarded { pointer-events: none; }
     .island-hotspot.discarded .island-badge {
       opacity: 0.35;
       border-color: #ef4444;
       color: #f87171;
       text-decoration: line-through;
     }
-
     .island-hotspot.found .island-badge {
       border-color: #22c55e;
       background: rgba(20, 83, 45, 0.96);
@@ -303,13 +295,10 @@
       box-shadow: 0 0 24px #22c55e;
       transform: scale(1.2);
     }
-
     @keyframes pulseTag {
       0%, 100% { box-shadow: 0 0 6px rgba(250, 204, 21, 0.45); }
       50% { box-shadow: 0 0 18px rgba(250, 204, 21, 1); }
     }
-
-    /* PANEL DE PISTAS EN PANTALLA 2 */
     .clues-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -326,8 +315,6 @@
     .clue-val { font-size: 1rem; font-weight: bold; margin-top: 4px; color: #64748b; }
     .clue-val.won { color: #4ade80; }
     .clue-val.lost { color: #f87171; }
-
-    /* ================= HUD FLOTANTE DENTRO DE LOS GRÁFICOS ================= */
     .hud-overlay {
       position: absolute;
       background: rgba(15, 23, 42, 0.92);
@@ -341,7 +328,6 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
       z-index: 30;
     }
-
     .hud-pos-p1 {
       right: 3%;
       top: 63%;
@@ -349,7 +335,6 @@
       width: 405px;
       max-width: 45%;
     }
-
     .hud-pos-p2 {
       left: 50%;
       top: 40%;
@@ -357,7 +342,6 @@
       width: 395px;
       max-width: 42%;
     }
-
     .hud-header {
       display: flex;
       justify-content: space-between;
@@ -388,8 +372,6 @@
       color: #f1f5f9;
       line-height: 1.35;
     }
-
-    /* PISTA DE NÚMERO DE LETRAS POR PALABRA */
     .word-hint-box {
       background: rgba(250, 204, 21, 0.12);
       border: 1px solid rgba(250, 204, 21, 0.45);
@@ -401,7 +383,6 @@
       letter-spacing: 0.4px;
       line-height: 1.4;
     }
-
     .answer-col {
       display: flex;
       flex-direction: column;
@@ -431,7 +412,6 @@
     }
     button:hover:not(:disabled) { background: #0284c7; }
     button:disabled { background: #475569; cursor: not-allowed; }
-
     .feedback-box {
       display: none;
       padding: 10px 12px;
@@ -443,8 +423,6 @@
     .fb-ok { background: rgba(34, 197, 94, 0.25); border: 1px solid #22c55e; color: #86efac; }
     .fb-err { background: rgba(239, 68, 68, 0.25); border: 1px solid #ef4444; color: #fca5a5; }
     .fb-warn { background: rgba(245, 158, 11, 0.25); border: 1px solid #f59e0b; color: #fde68a; }
-
-    /* ================= PANTALLA 3: FINAL / RESCATE ================= */
     #screen-end {
       margin-top: 25px;
       background: #0f172a;
@@ -462,7 +440,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 10px;
-      background-image: url('./submarinos%20subiendo.jpg'), linear-gradient(180deg, #0284c7 0%, #0c4a6e 50%, #082f49 100%);
+      background-image: url('./submarinos%20subiendo.jpg'), url('../submarinos%20subiendo.jpg'), linear-gradient(180deg, #0284c7 0%, #0c4a6e 50%, #082f49 100%);
       background-size: 100% 100%;
       background-position: center;
       border: 1px solid #334155;
@@ -474,29 +452,24 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-    .btn-exit {
-      background: #dc2626;
-    }
-    .btn-exit:hover {
-      background: #b91c1c;
-    }
+    .btn-exit { background: #dc2626; }
+    .btn-exit:hover { background: #b91c1c; }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
   <div class="top-bar">
     <div><strong>VOLVEREMOS</strong> <span id="active-topic-badge" style="color:#38bdf8; margin-left:8px;"></span></div>
     <div id="stats-bar">Aciertos: 0 · Fallos: 0</div>
   </div>
 
-  <!-- ================= PORTADA ONLINE ================= -->
   <div id="screen-loader">
-    <h1 style="margin-top:0; color:#38bdf8; font-size:2.2rem;">VOLVEREMOS</h1>
+    <h1 style="margin-top:0; margin-bottom:10px; color:#38bdf8; font-size:2rem;">VOLVEREMOS</h1>
 
     <div class="topic-selector-box">
-      <label for="topicSelect">Selecciona el tema o unidad didáctica:</label>
-      <select id="topicSelect"></select>
+      <label for="topicFilter">Buscar tema o unidad didáctica (<span id="topicCount">59</span> disponibles):</label>
+      <input type="text" id="topicFilter" placeholder="Escribe para filtrar (ej. Celula, Atmosfera, Genetica...)" autocomplete="off" />
+      <select id="topicSelect" size="8"></select>
     </div>
 
     <div id="online-status" class="status-banner">
@@ -520,11 +493,10 @@
     <div class="copyright-footer">&copy; Miguel García Casas</div>
   </div>
 
-  <!-- ================= PANTALLA 1: EL ASCENSO ================= -->
   <div id="screen-board-1" class="game-screen">
     <div class="scene-container" id="scene-1">
       <div id="waypoints-layer"></div>
-      <img id="sub-player-1" src="./icono%20submarino.jpg" alt="Submarino ascendiendo" />
+      <img id="sub-player-1" src="./icono%20submarino.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='../icono%20submarino.jpg';}" alt="Submarino ascendiendo" />
 
       <div class="hud-overlay hud-pos-p1">
         <div class="hud-header">
@@ -545,7 +517,6 @@
     </div>
   </div>
 
-  <!-- ================= PANTALLA 2: 4 ARCHIPIÉLAGOS ================= -->
   <div id="screen-board-2" class="game-screen">
     <div class="clues-bar">
       <div class="clue-card">
@@ -572,10 +543,8 @@
       <div class="arch-label" style="left: 11.5%; bottom: 1.5%; transform: translateX(-50%);">ARCHIPIÉLAGO SUROESTE</div>
       <div class="arch-label" style="left: 88.2%; bottom: 1.5%; transform: translateX(-50%);">ARCHIPIÉLAGO SURESTE</div>
 
-      <!-- Zonas de pulsación exactas sobre cada una de las 16 islas -->
       <div id="islands-layer"></div>
 
-      <!-- Cuadro central de Pregunta y Respuesta -->
       <div class="hud-overlay hud-pos-p2">
         <div class="hud-header">
           <span id="stage-indicator-2" style="font-weight: bold; color: #38bdf8; font-size: 0.85rem;">Serie 1/4 · Pregunta 1/5</span>
@@ -595,7 +564,6 @@
     </div>
   </div>
 
-  <!-- ================= PANTALLA 3: FINAL / RESCATE ================= -->
   <div id="screen-end">
     <h1 id="end-title" style="margin:0;">¡MISIÓN CUMPLIDA! VOLVIMOS</h1>
     <p id="end-subtitle" style="font-size:1.1rem; color:#cbd5e1; margin:0;"></p>
@@ -612,13 +580,9 @@
   </div>
 
   <script>
-    /* Codificación de los ficheros VB alojados en el servidor ("windows-1252", "ibm850" o "utf-8") */
     const ENCODING_SERVIDOR = "windows-1252";
-
-    /* Tiempo de exposición de la respuesta correcta tras un fallo (doble del original: 5600 ms) */
     const TIEMPO_EXPOSICION_FALLO = 5600;
 
-    /* Listado exacto de los 59 subdirectorios */
     const LISTA_TEMAS = [
       "Agentes geologicos externos nivel 1",
       "Aparato digestivo nivel 1",
@@ -690,7 +654,6 @@
       document.getElementById("stats-bar").textContent = "Aciertos: " + totalAciertos + " · Fallos: " + totalFallos;
     }
 
-    /* Genera la pista visual con el número de letras de cada palabra de la respuesta */
     function generarPistaLongitud(respuesta) {
       const limpia = (respuesta || "").trim().replace(/\s+/g, " ");
       if (!limpia) return "";
@@ -733,20 +696,24 @@
     }
 
     async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
+      const prefijosRuta = ["./", "../"];
       const errores = [];
-      for (const nombre of candidatos) {
-        const url = `./${carpetaCodificada}/${nombre}`;
-        try {
-          const resp = await fetch(url, { cache: "no-store" });
-          if (resp.ok) {
-            return await resp.arrayBuffer();
+
+      for (const prefijo of prefijosRuta) {
+        for (const nombre of candidatos) {
+          const url = `${prefijo}${carpetaCodificada}/${nombre}`;
+          try {
+            const resp = await fetch(url, { cache: "no-store" });
+            if (resp.ok) {
+              return await resp.arrayBuffer();
+            }
+            errores.push(`${url} (HTTP ${resp.status})`);
+          } catch (e) {
+            errores.push(`${url} (Error de red)`);
           }
-          errores.push(`${url} (HTTP ${resp.status})`);
-        } catch (e) {
-          errores.push(`${url} (Error de red)`);
         }
       }
-      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}). Rutas probadas: ${errores[0]}`);
+      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}). Rutas probadas: ${errores[0]} y ${errores[candidatos.length] || errores[errores.length - 1]}`);
     }
 
     function procesarBuffersTema(nombreCarpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop) {
@@ -791,34 +758,57 @@
       btnStart.disabled = false;
     }
 
-    /* ================= INICIALIZACIÓN DE SELECTOR Y CARGA DESDE SUBDIRECTORIO ================= */
-    function inicializarSelectorTemas() {
+    function renderListaTemas(filtroTexto = "", temaSeleccionadoPrevio = "") {
       const select = document.getElementById("topicSelect");
-      select.innerHTML = "";
+      const q = normalizarTexto(filtroTexto);
+      const filtrados = LISTA_TEMAS.filter(t => normalizarTexto(t).includes(q));
 
-      LISTA_TEMAS.forEach(tema => {
+      select.innerHTML = "";
+      document.getElementById("topicCount").textContent = filtrados.length;
+
+      filtrados.forEach((tema, idx) => {
         const opt = document.createElement("option");
         opt.value = tema;
         opt.textContent = tema;
+        if (temaSeleccionadoPrevio && tema.toLowerCase() === temaSeleccionadoPrevio.toLowerCase()) {
+          opt.selected = true;
+        } else if (!temaSeleccionadoPrevio && idx === 0) {
+          opt.selected = true;
+        }
         select.appendChild(opt);
       });
+    }
+
+    function inicializarSelectorTemas() {
+      const select = document.getElementById("topicSelect");
+      const filterInput = document.getElementById("topicFilter");
 
       const params = new URLSearchParams(window.location.search);
-      const temaUrl = params.get("tema") || params.get("carpeta");
-      if (temaUrl) {
-        for (let i = 0; i < select.options.length; i++) {
-          if (select.options[i].value.toLowerCase() === temaUrl.toLowerCase()) {
-            select.selectedIndex = i;
-            break;
-          }
-        }
-      }
+      const temaUrl = params.get("tema") || params.get("carpeta") || LISTA_TEMAS[0];
 
-      select.addEventListener("change", () => {
-        cargarTemaSeleccionado(select.value);
+      renderListaTemas("", temaUrl);
+
+      filterInput.addEventListener("input", () => {
+        const previo = select.value;
+        renderListaTemas(filterInput.value, previo);
+        if (select.value && select.value !== previo) {
+          cargarTemaSeleccionado(select.value);
+        }
       });
 
-      cargarTemaSeleccionado(select.value);
+      select.addEventListener("change", () => {
+        if (select.value) cargarTemaSeleccionado(select.value);
+      });
+
+      select.addEventListener("dblclick", () => {
+        if (select.value && !document.getElementById("btn-start-online").disabled) {
+          irAPantalla1();
+        }
+      });
+
+      if (select.value) {
+        cargarTemaSeleccionado(select.value);
+      }
     }
 
     async function cargarTemaSeleccionado(nombreCarpetaRaw) {
@@ -854,11 +844,11 @@
         const esLocal = window.location.protocol === "file:";
         statusEl.className = "status-banner error";
         if (esLocal) {
-          statusEl.innerHTML = "<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro (funcionará automáticamente en cuanto lo subas a un servidor web o a GitHub Pages).";
+          statusEl.innerHTML = "<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro.";
           document.getElementById("localFallbackText").textContent = "Para probar ahora en local, selecciona manualmente la carpeta "" + nombreCarpeta + "":";
           document.getElementById("localFallback").style.display = "block";
         } else {
-          statusEl.innerHTML = "<strong>Error al cargar el tema "" + nombreCarpeta + "":</strong> " + err.message + "<br><small>Comprueba que la carpeta <code>" + nombreCarpeta + "/</code> está subida al servidor junto a <code>index.html</code> y contiene PREGUN, PREGUN.COP, RESPUES y RESPUES.COP.</small>";
+          statusEl.innerHTML = "<strong>Error al cargar el tema "" + nombreCarpeta + "":</strong> " + err.message;
         }
       }
     }
@@ -917,7 +907,6 @@
       document.getElementById("screen-end").style.display = "none";
     }
 
-    /* ================= PANTALLA 1: EL ASCENSO ================= */
     const POSICIONES_ASCENSO = [
       { x: 18, y: 78, label: "Fondo marino · Parada 0/5" },
       { x: 25, y: 65, label: "Zona Abisal · Parada 1/5" },
@@ -1019,27 +1008,19 @@
       }
     }
 
-    /* ================= PANTALLA 2: 4 ARCHIPIÉLAGOS ================= */
     const ISLAS_MAPA = [
-      // Archipiélago Noroeste
       { id: 1, archNS: "NORTE", archEO: "OESTE", islaNS: "NORTE",  islaEO: "CENTRO", x: 11.5, y: 12.2, label: "NO · Norte" },
       { id: 2, archNS: "NORTE", archEO: "OESTE", islaNS: "SUR",    islaEO: "CENTRO", x: 11.5, y: 32.8, label: "NO · Sur" },
       { id: 3, archNS: "NORTE", archEO: "OESTE", islaNS: "CENTRO", islaEO: "ESTE",   x: 17.2, y: 22.7, label: "NO · Este" },
       { id: 4, archNS: "NORTE", archEO: "OESTE", islaNS: "CENTRO", islaEO: "OESTE",  x: 5.7,  y: 22.3, label: "NO · Oeste" },
-
-      // Archipiélago Noreste
       { id: 5, archNS: "NORTE", archEO: "ESTE",  islaNS: "NORTE",  islaEO: "CENTRO", x: 88.2, y: 11.7, label: "NE · Norte" },
       { id: 6, archNS: "NORTE", archEO: "ESTE",  islaNS: "SUR",    islaEO: "CENTRO", x: 88.1, y: 32.3, label: "NE · Sur" },
       { id: 7, archNS: "NORTE", archEO: "ESTE",  islaNS: "CENTRO", islaEO: "ESTE",   x: 94.2, y: 22.0, label: "NE · Este" },
       { id: 8, archNS: "NORTE", archEO: "ESTE",  islaNS: "CENTRO", islaEO: "OESTE",  x: 82.3, y: 22.3, label: "NE · Oeste" },
-
-      // Archipiélago Suroeste
       { id: 9,  archNS: "SUR", archEO: "OESTE", islaNS: "NORTE",  islaEO: "CENTRO", x: 11.5, y: 68.7, label: "SO · Norte" },
       { id: 10, archNS: "SUR", archEO: "OESTE", islaNS: "SUR",    islaEO: "CENTRO", x: 11.4, y: 88.8, label: "SO · Sur" },
       { id: 11, archNS: "SUR", archEO: "OESTE", islaNS: "CENTRO", islaEO: "ESTE",   x: 17.2, y: 78.4, label: "SO · Este" },
       { id: 12, archNS: "SUR", archEO: "OESTE", islaNS: "CENTRO", islaEO: "OESTE",  x: 6.0,  y: 78.4, label: "SO · Oeste" },
-
-      // Archipiélago Sureste
       { id: 13, archNS: "SUR", archEO: "ESTE",  islaNS: "NORTE",  islaEO: "CENTRO", x: 88.6, y: 68.9, label: "SE · Norte" },
       { id: 14, archNS: "SUR", archEO: "ESTE",  islaNS: "SUR",    islaEO: "CENTRO", x: 88.4, y: 89.0, label: "SE · Sur" },
       { id: 15, archNS: "SUR", archEO: "ESTE",  islaNS: "CENTRO", islaEO: "ESTE",   x: 94.2, y: 78.7, label: "SE · Este" },
@@ -1240,7 +1221,6 @@
       }
     }
 
-    /* ================= PANTALLA 3: VICTORIA O MISIÓN FRACASADA ================= */
     function mostrarFinal(victoria) {
       ocultarTodas();
       const endScreen = document.getElementById("screen-end");
