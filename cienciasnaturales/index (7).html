@@ -457,7 +457,67 @@
 
     <div class="topic-selector-box">
       <label for="topicSelect">Selecciona el tema o unidad didáctica (59 disponibles):</label>
-      <select id="topicSelect" size="8"></select>
+      <select id="topicSelect" size="8">
+        <option value="Agentes geologicos externos nivel 1" selected>Agentes geologicos externos nivel 1</option>
+        <option value="Aparato digestivo nivel 1">Aparato digestivo nivel 1</option>
+        <option value="Aparato digestivo nivel 2">Aparato digestivo nivel 2</option>
+        <option value="Aparatos circulatorios nivel 2">Aparatos circulatorios nivel 2</option>
+        <option value="Aparatos digestivos y fisiologia nivel 2">Aparatos digestivos y fisiologia nivel 2</option>
+        <option value="Aparatos respiratorios nivel 2">Aparatos respiratorios nivel 2</option>
+        <option value="Artropodos y vertebrados nivel 1">Artropodos y vertebrados nivel 1</option>
+        <option value="Atmosfera nivel 1">Atmosfera nivel 1</option>
+        <option value="Bioquimica nivel 2">Bioquimica nivel 2</option>
+        <option value="Celula nivel 2">Celula nivel 2</option>
+        <option value="Coordinacion nerviosa y organos de los sentidos nivel 2">Coordinacion nerviosa y organos de los sentidos nivel 2</option>
+        <option value="Coordinacion nerviosa y hormonal nivel 1">Coordinacion nerviosa y hormonal nivel 1</option>
+        <option value="Coordinacion nutricion y reproduccion nivel 1">Coordinacion nutricion y reproduccion nivel 1</option>
+        <option value="Diversidad nivel 1">Diversidad nivel 1</option>
+        <option value="Diversidad y ecologia nivel 1">Diversidad y ecologia nivel 1</option>
+        <option value="Ecologia nivel 2">Ecologia nivel 2</option>
+        <option value="Ecologia y adaptaciones nivel 1">Ecologia y adaptaciones nivel 1</option>
+        <option value="Elementos quimicos nivel 1">Elementos quimicos nivel 1</option>
+        <option value="Energia nivel 1">Energia nivel 1</option>
+        <option value="Evolucion nivel 2">Evolucion nivel 2</option>
+        <option value="Factores bioticos nivel 1">Factores bioticos nivel 1</option>
+        <option value="Funciones de relacion nivel 1">Funciones de relacion nivel 1</option>
+        <option value="Genetica leyes de Mendel nivel 2">Genetica leyes de Mendel nivel 2</option>
+        <option value="Hidrosfera nivel 1">Hidrosfera nivel 1</option>
+        <option value="Histologia nivel 2">Histologia nivel 2</option>
+        <option value="Hongos nivel 1">Hongos nivel 1</option>
+        <option value="Hormonas nivel 2">Hormonas nivel 2</option>
+        <option value="Huesos y musculos nivel 1">Huesos y musculos nivel 1</option>
+        <option value="Invertebrados nivel 1">Invertebrados nivel 1</option>
+        <option value="La Tierra nivel 1">La Tierra nivel 1</option>
+        <option value="Luz y sonido nivel 1">Luz y sonido nivel 1</option>
+        <option value="Materia nivel 1">Materia nivel 1</option>
+        <option value="Medio ambiente y recursos nivel 1">Medio ambiente y recursos nivel 1</option>
+        <option value="Metabolismo nivel 2">Metabolismo nivel 2</option>
+        <option value="Metabolismo avanzado nivel 2">Metabolismo avanzado nivel 2</option>
+        <option value="Metabolismo celular nivel 2">Metabolismo celular nivel 2</option>
+        <option value="Meteorizacion y rios nivel 2">Meteorizacion y rios nivel 2</option>
+        <option value="Mezclas nivel 1">Mezclas nivel 1</option>
+        <option value="Moleculas nivel 1">Moleculas nivel 1</option>
+        <option value="Moleculas nivel 2">Moleculas nivel 2</option>
+        <option value="Nutricion en animales nivel 1">Nutricion en animales nivel 1</option>
+        <option value="Nutricion en plantas nivel 1">Nutricion en plantas nivel 1</option>
+        <option value="Nutricion metabolismo nivel 1">Nutricion metabolismo nivel 1</option>
+        <option value="Plantas y hongos nivel 1">Plantas y hongos nivel 1</option>
+        <option value="Reproduccion nivel 1">Reproduccion nivel 1</option>
+        <option value="Reproduccion celular nivel 2">Reproduccion celular nivel 2</option>
+        <option value="Respiratorio circulatorio y excretor nivel 1">Respiratorio circulatorio y excretor nivel 1</option>
+        <option value="Rocas sedimentarias nivel 1">Rocas sedimentarias nivel 1</option>
+        <option value="Salud nivel 1">Salud nivel 1</option>
+        <option value="Sentidos nivel 1">Sentidos nivel 1</option>
+        <option value="Sexo nivel 1 y 2">Sexo nivel 1 y 2</option>
+        <option value="Sin esqueleto nivel 1">Sin esqueleto nivel 1</option>
+        <option value="Taxonomia nivel 2">Taxonomia nivel 2</option>
+        <option value="Tectonica nivel 2">Tectonica nivel 2</option>
+        <option value="Tierra habitada nivel 1">Tierra habitada nivel 1</option>
+        <option value="Vegetales nivel 1">Vegetales nivel 1</option>
+        <option value="Vertebrados nivel 1">Vertebrados nivel 1</option>
+        <option value="Vida celula nivel 1">Vida celula nivel 1</option>
+        <option value="Vida y adaptacion nivel 1">Vida y adaptacion nivel 1</option>
+      </select>
     </div>
 
     <div id="online-status" class="status-banner">
@@ -571,68 +631,6 @@
     const ENCODING_SERVIDOR = "windows-1252";
     const TIEMPO_EXPOSICION_FALLO = 5600;
 
-    const LISTA_TEMAS = [
-      "Agentes geologicos externos nivel 1",
-      "Aparato digestivo nivel 1",
-      "Aparato digestivo nivel 2",
-      "Aparatos circulatorios nivel 2",
-      "Aparatos digestivos y fisiologia nivel 2",
-      "Aparatos respiratorios nivel 2",
-      "Artropodos y vertebrados nivel 1",
-      "Atmosfera nivel 1",
-      "Bioquimica nivel 2",
-      "Celula nivel 2",
-      "Coordinacion nerviosa y organos de los sentidos nivel 2",
-      "Coordinacion nerviosa y hormonal nivel 1",
-      "Coordinacion nutricion y reproduccion nivel 1",
-      "Diversidad nivel 1",
-      "Diversidad y ecologia nivel 1",
-      "Ecologia nivel 2",
-      "Ecologia y adaptaciones nivel 1",
-      "Elementos quimicos nivel 1",
-      "Energia nivel 1",
-      "Evolucion nivel 2",
-      "Factores bioticos nivel 1",
-      "Funciones de relacion nivel 1",
-      "Genetica leyes de Mendel nivel 2",
-      "Hidrosfera nivel 1",
-      "Histologia nivel 2",
-      "Hongos nivel 1",
-      "Hormonas nivel 2",
-      "Huesos y musculos nivel 1",
-      "Invertebrados nivel 1",
-      "La Tierra nivel 1",
-      "Luz y sonido nivel 1",
-      "Materia nivel 1",
-      "Medio ambiente y recursos nivel 1",
-      "Metabolismo nivel 2",
-      "Metabolismo avanzado nivel 2",
-      "Metabolismo celular nivel 2",
-      "Meteorizacion y rios nivel 2",
-      "Mezclas nivel 1",
-      "Moleculas nivel 1",
-      "Moleculas nivel 2",
-      "Nutricion en animales nivel 1",
-      "Nutricion en plantas nivel 1",
-      "Nutricion metabolismo nivel 1",
-      "Plantas y hongos nivel 1",
-      "Reproduccion nivel 1",
-      "Reproduccion celular nivel 2",
-      "Respiratorio circulatorio y excretor nivel 1",
-      "Rocas sedimentarias nivel 1",
-      "Salud nivel 1",
-      "Sentidos nivel 1",
-      "Sexo nivel 1 y 2",
-      "Sin esqueleto nivel 1",
-      "Taxonomia nivel 2",
-      "Tectonica nivel 2",
-      "Tierra habitada nivel 1",
-      "Vegetales nivel 1",
-      "Vertebrados nivel 1",
-      "Vida celula nivel 1",
-      "Vida y adaptacion nivel 1"
-    ];
-
     let bancoOriginal = [];
     let colaPreguntas = [];
     let totalAciertos = 0;
@@ -677,7 +675,7 @@
         let strLen = view.getUint16(offset, true);
         if (strLen > meta.recordLength - 2) strLen = meta.recordLength - 2;
         const slice = bytes.subarray(offset + 2, offset + 2 + strLen);
-        const texto = decoder.decode(slice).replace(/ +$/g, "").trim();
+        const texto = decoder.decode(slice).replace(/\0+$/g, "").trim();
         lista.push(texto);
       }
       return lista;
@@ -748,25 +746,16 @@
 
     function inicializarSelectorTemas() {
       const select = document.getElementById("topicSelect");
-      select.innerHTML = "";
-
       const params = new URLSearchParams(window.location.search);
-      const temaUrl = params.get("tema") || params.get("carpeta") || LISTA_TEMAS[0];
+      const temaUrl = params.get("tema") || params.get("carpeta");
 
-      LISTA_TEMAS.forEach((tema, idx) => {
-        const opt = document.createElement("option");
-        opt.value = tema;
-        opt.textContent = tema;
-        if (tema.toLowerCase() === temaUrl.toLowerCase()) {
-          opt.selected = true;
-        } else if (!temaUrl && idx === 0) {
-          opt.selected = true;
+      if (temaUrl) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.toLowerCase() === temaUrl.toLowerCase()) {
+            select.selectedIndex = i;
+            break;
+          }
         }
-        select.appendChild(opt);
-      });
-
-      if (select.selectedIndex < 0 && select.options.length > 0) {
-        select.selectedIndex = 0;
       }
 
       select.addEventListener("change", () => {
@@ -785,7 +774,7 @@
     }
 
     async function cargarTemaSeleccionado(nombreCarpetaRaw) {
-      const nombreCarpeta = nombreCarpetaRaw.replace(/\.\./g, "").replace(/[\/]/g, "").trim();
+      const nombreCarpeta = nombreCarpetaRaw.replace(/\.\./g, "").replace(/[\\/]/g, "").trim();
       if (!nombreCarpeta) return;
 
       const statusEl = document.getElementById("online-status");
@@ -818,10 +807,10 @@
         statusEl.className = "status-banner error";
         if (esLocal) {
           statusEl.innerHTML = "<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro.";
-          document.getElementById("localFallbackText").textContent = "Para probar ahora en local, selecciona manualmente la carpeta "" + nombreCarpeta + "":";
+          document.getElementById("localFallbackText").textContent = "Para probar ahora en local, selecciona manualmente la carpeta \"" + nombreCarpeta + "\":";
           document.getElementById("localFallback").style.display = "block";
         } else {
-          statusEl.innerHTML = "<strong>Error al cargar el tema "" + nombreCarpeta + "":</strong> " + err.message;
+          statusEl.innerHTML = "<strong>Error al cargar el tema \"" + nombreCarpeta + "\":</strong> " + err.message;
         }
       }
     }
@@ -856,7 +845,7 @@
     window.addEventListener("DOMContentLoaded", inicializarSelectorTemas);
 
     function normalizarTexto(texto) {
-      return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     }
 
     function barajarArray(arr) {
