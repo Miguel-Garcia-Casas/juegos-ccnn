@@ -487,7 +487,7 @@
   </div>
 
   <script>
-    // Listado de los 59 subdirectorios en la raíz del proyecto
+    // Listado de los 59 subdirectorios (primera letra en mayúscula, resto en minúsculas y sin tildes)
     const SUBDIRECTORIOS = [
       "Acuarios",
       "Ajedrez",
@@ -524,10 +524,10 @@
       "Futbol",
       "Gastronomia",
       "Geografia",
-      "Geografia de Espana",
+      "Geografia de espana",
       "Geologia",
       "Historia",
-      "Historia de Espana",
+      "Historia de espana",
       "Historia del arte",
       "Informatica",
       "Inventos",
@@ -647,7 +647,7 @@
       setupStatus.classList.add("hidden");
     }
 
-    // Descarga flexible buscando variantes de mayúsculas/minúsculas y extensiones en el servidor
+    // Descarga flexible priorizando ficheros en MAYÚSCULAS (PREGUN, PREGUN.COP, RESPUES, RESPUES.COP)
     async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
       const errores = [];
       for (const nombre of candidatos) {
@@ -675,17 +675,17 @@
         const carpetaCodificada = encodeURIComponent(carpeta);
 
         const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
-          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "Pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
-          fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop", "Pregun.cop"]),
-          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "Respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
-          fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop", "Respues.cop"])
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop"])
         ]);
 
         procesarBuffers(carpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
       } catch (err) {
         console.error(err);
         mostrarEstado(
-          `Error al cargar "${carpeta}": ${err.message}. Comprueba que la carpeta existe en el servidor con ese nombre exacto y que el hosting permite archivos sin extensión (o súbelos como PREGUN.DAT y RESPUES.DAT).`,
+          `Error al cargar "${carpeta}": ${err.message}`,
           "error"
         );
       } finally {
