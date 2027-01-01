@@ -48,25 +48,12 @@
       display: block;
       font-weight: bold;
       color: #bae6fd;
-      margin-bottom: 8px;
-      font-size: 0.96rem;
-    }
-    #topicFilter {
-      width: 100%;
-      padding: 10px 13px;
-      font-size: 0.96rem;
-      border-radius: 8px;
-      border: 1.5px solid #0284c7;
-      background: #020617;
-      color: #fff;
-      outline: none;
       margin-bottom: 10px;
-    }
-    #topicFilter:focus {
-      border-color: #38bdf8;
+      font-size: 0.98rem;
     }
     #topicSelect {
       width: 100%;
+      height: 250px;
       padding: 6px;
       font-size: 0.98rem;
       border-radius: 8px;
@@ -80,6 +67,8 @@
       padding: 8px 10px;
       border-radius: 5px;
       margin-bottom: 2px;
+      color: #f8fafc;
+      background: #020617;
     }
     #topicSelect option:checked {
       background: #0284c7;
@@ -467,8 +456,7 @@
     <h1 style="margin-top:0; margin-bottom:10px; color:#38bdf8; font-size:2rem;">VOLVEREMOS</h1>
 
     <div class="topic-selector-box">
-      <label for="topicFilter">Buscar tema o unidad didáctica (<span id="topicCount">59</span> disponibles):</label>
-      <input type="text" id="topicFilter" placeholder="Escribe para filtrar (ej. Celula, Atmosfera, Genetica...)" autocomplete="off" />
+      <label for="topicSelect">Selecciona el tema o unidad didáctica (59 disponibles):</label>
       <select id="topicSelect" size="8"></select>
     </div>
 
@@ -689,7 +677,7 @@
         let strLen = view.getUint16(offset, true);
         if (strLen > meta.recordLength - 2) strLen = meta.recordLength - 2;
         const slice = bytes.subarray(offset + 2, offset + 2 + strLen);
-        const texto = decoder.decode(slice).replace(/\0+$/g, "").trim();
+        const texto = decoder.decode(slice).replace(/ +$/g, "").trim();
         lista.push(texto);
       }
       return lista;
@@ -758,43 +746,28 @@
       btnStart.disabled = false;
     }
 
-    function renderListaTemas(filtroTexto = "", temaSeleccionadoPrevio = "") {
-      const select = document.getElementById("topicSelect");
-      const q = normalizarTexto(filtroTexto);
-      const filtrados = LISTA_TEMAS.filter(t => normalizarTexto(t).includes(q));
-
-      select.innerHTML = "";
-      document.getElementById("topicCount").textContent = filtrados.length;
-
-      filtrados.forEach((tema, idx) => {
-        const opt = document.createElement("option");
-        opt.value = tema;
-        opt.textContent = tema;
-        if (temaSeleccionadoPrevio && tema.toLowerCase() === temaSeleccionadoPrevio.toLowerCase()) {
-          opt.selected = true;
-        } else if (!temaSeleccionadoPrevio && idx === 0) {
-          opt.selected = true;
-        }
-        select.appendChild(opt);
-      });
-    }
-
     function inicializarSelectorTemas() {
       const select = document.getElementById("topicSelect");
-      const filterInput = document.getElementById("topicFilter");
+      select.innerHTML = "";
 
       const params = new URLSearchParams(window.location.search);
       const temaUrl = params.get("tema") || params.get("carpeta") || LISTA_TEMAS[0];
 
-      renderListaTemas("", temaUrl);
-
-      filterInput.addEventListener("input", () => {
-        const previo = select.value;
-        renderListaTemas(filterInput.value, previo);
-        if (select.value && select.value !== previo) {
-          cargarTemaSeleccionado(select.value);
+      LISTA_TEMAS.forEach((tema, idx) => {
+        const opt = document.createElement("option");
+        opt.value = tema;
+        opt.textContent = tema;
+        if (tema.toLowerCase() === temaUrl.toLowerCase()) {
+          opt.selected = true;
+        } else if (!temaUrl && idx === 0) {
+          opt.selected = true;
         }
+        select.appendChild(opt);
       });
+
+      if (select.selectedIndex < 0 && select.options.length > 0) {
+        select.selectedIndex = 0;
+      }
 
       select.addEventListener("change", () => {
         if (select.value) cargarTemaSeleccionado(select.value);
@@ -812,7 +785,7 @@
     }
 
     async function cargarTemaSeleccionado(nombreCarpetaRaw) {
-      const nombreCarpeta = nombreCarpetaRaw.replace(/\.\./g, "").replace(/[\\/]/g, "").trim();
+      const nombreCarpeta = nombreCarpetaRaw.replace(/\.\./g, "").replace(/[\/]/g, "").trim();
       if (!nombreCarpeta) return;
 
       const statusEl = document.getElementById("online-status");
@@ -883,7 +856,7 @@
     window.addEventListener("DOMContentLoaded", inicializarSelectorTemas);
 
     function normalizarTexto(texto) {
-      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+      return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
     }
 
     function barajarArray(arr) {
