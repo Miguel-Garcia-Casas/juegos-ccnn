@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Preguntas y Respuestas</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #090d16 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      margin-top: 10px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .setup-box {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .search-input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .local-warning {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--warning);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    .local-file-btn {
+      margin-top: 10px;
+      background: var(--warning);
+      color: #0f172a;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .local-file-btn:hover {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .status-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    .status-info {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid var(--primary);
+      color: #93c5fd;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #0f172a;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hud-topic {
+      font-weight: 700;
+      color: #60a5fa;
+      font-size: 1rem;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .lives {
+      color: #f87171;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .question-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--card-light);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #475569;
+      border-color: var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      background: #0f172a;
+      color: #93c5fd;
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--success);
+      color: #dcfce7;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-bar {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--success);
+      color: #86efac;
+    }
+
+    .feedback-fail {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .summary-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px;
+      }
+      .question-text {
+        font-size: 1.08rem;
+      }
+      .hud {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trivial / Test Educativo</h1>
+      <p>Selecciona un tema para comenzar a jugar</p>
+    </header>
+
+    <!-- PANTALLA 1: SELECCIÓN DE TEMA -->
+    <section id="screen-setup" class="setup-box">
+      <div id="local-notice" class="local-warning hidden">
+        <strong>Modo local detectado (file://):</strong> Los navegadores bloquean la lectura automática sin servidor web. Selecciona manualmente la carpeta del tema deseado para cargar sus ficheros:
+        <input type="file" id="folder-picker" webkitdirectory directory multiple class="hidden" />
+        <button type="button" id="btn-pick-folder" class="btn local-file-btn">
+          📁 Seleccionar carpeta del tema manualmente
+        </button>
+      </div>
+
+      <div>
+        <label for="topic-filter">Buscar tema:</label>
+        <input type="text" id="topic-filter" class="search-input" placeholder="Escribe para filtrar (ej. Anatomia, Historia, Informatica...)" />
+      </div>
+
+      <div>
+        <label for="topic-select">Selecciona el subdirectorio / tema (<span id="topic-count">0</span> disponibles):</label>
+        <select id="topic-select" size="8"></select>
+      </div>
+
+      <button type="button" id="btn-start" class="btn btn-primary">
+        ▶ Cargar tema y empezar partida
+      </button>
+
+      <div id="setup-status" class="status-msg hidden"></div>
+    </section>
+
+    <!-- PANTALLA 2: JUEGO -->
+    <section id="screen-game" class="hidden">
+      <div class="hud">
+        <div class="hud-topic" id="hud-topic-name">Tema</div>
+        <div class="hud-stats">
+          <div>Pregunta: <span id="hud-progress">1/10</span></div>
+          <div>Aciertos: <span id="hud-score">0</span></div>
+          <div class="lives" id="hud-lives" title="Vidas restantes">♥♥♥</div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-meta" id="question-id">Pregunta #1</div>
+        <div class="question-text" id="question-text">Cargando pregunta...</div>
+      </div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div id="feedback-bar" class="feedback-bar hidden">
+        <span id="feedback-text"></span>
+        <button type="button" id="btn-next" class="btn btn-primary" style="width: auto;">
+          Siguiente pregunta ➔
+        </button>
+      </div>
+
+      <div style="margin-top: 22px; text-align: right;">
+        <button type="button" id="btn-quit" class="btn btn-secondary">
+          ← Cambiar de tema
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS FINALES -->
+    <section id="screen-end" class="summary-box hidden">
+      <h2 id="end-title">¡Partida terminada!</h2>
+      <p id="end-subtitle" style="color: var(--muted);">Has completado el cuestionario.</p>
+
+      <div class="summary-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-correct" style="color: var(--success);">0</div>
+          <div class="stat-label">Aciertos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-wrong" style="color: var(--danger);">0</div>
+          <div class="stat-label">Fallos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-percent">0%</div>
+          <div class="stat-label">Porcentaje</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-replay" class="btn btn-primary" style="width: auto;">
+          ↻ Jugar este tema otra vez
+        </button>
+        <button type="button" id="btn-back-menu" class="btn btn-secondary">
+          ☰ Elegir otro tema
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Listado de los 59 subdirectorios (primera letra en mayúscula, resto en minúsculas y sin tildes)
+    const SUBDIRECTORIOS = [
+      "Acuarios",
+      "Ajedrez",
+      "Anatomia",
+      "Animales domesticos",
+      "Aromas y perfumes",
+      "Astronomia",
+      "Atmosfera nivel 1",
+      "Atmosfera nivel 2",
+      "Aves",
+      "Banderas",
+      "Capitales del mundo",
+      "Caza",
+      "Ciclismo",
+      "Cine",
+      "Cocteleria",
+      "Comida",
+      "Conducir",
+      "Constelaciones",
+      "Curiosidades",
+      "Deportes",
+      "Dinosaurios",
+      "Ecologia",
+      "Egiptologia",
+      "Electricidad",
+      "Elementos quimicos",
+      "Enologia",
+      "Entomologia",
+      "Escritores",
+      "Espacio",
+      "Filosofia",
+      "Fisica",
+      "Flora y fauna",
+      "Futbol",
+      "Gastronomia",
+      "Geografia",
+      "Geografia de espana",
+      "Geologia",
+      "Historia",
+      "Historia de espana",
+      "Historia del arte",
+      "Informatica",
+      "Inventos",
+      "Jardineria",
+      "Literatura",
+      "Mamiferos",
+      "Matematicas",
+      "Medicina",
+      "Mitologia",
+      "Musica",
+      "Musica clasica",
+      "Olimpiadas",
+      "Peces",
+      "Pintura",
+      "Prehistoria",
+      "Refranes",
+      "Religion",
+      "Reptiles",
+      "Sistema solar",
+      "Universo"
+    ];
+
+    // Estado global del juego
+    let preguntasTema = [];
+    let colaPreguntas = [];
+    let preguntaActual = null;
+    let indiceActual = 0;
+    let aciertos = 0;
+    let fallos = 0;
+    let vidas = 3;
+    let temaActualNombre = "";
+    let respondida = false;
+
+    // Referencias DOM
+    const screenSetup = document.getElementById("screen-setup");
+    const screenGame = document.getElementById("screen-game");
+    const screenEnd = document.getElementById("screen-end");
+
+    const localNotice = document.getElementById("local-notice");
+    const folderPicker = document.getElementById("folder-picker");
+    const btnPickFolder = document.getElementById("btn-pick-folder");
+
+    const topicFilter = document.getElementById("topic-filter");
+    const topicSelect = document.getElementById("topic-select");
+    const topicCount = document.getElementById("topic-count");
+    const btnStart = document.getElementById("btn-start");
+    const setupStatus = document.getElementById("setup-status");
+
+    const hudTopicName = document.getElementById("hud-topic-name");
+    const hudProgress = document.getElementById("hud-progress");
+    const hudScore = document.getElementById("hud-score");
+    const hudLives = document.getElementById("hud-lives");
+
+    const questionIdEl = document.getElementById("question-id");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBar = document.getElementById("feedback-bar");
+    const feedbackText = document.getElementById("feedback-text");
+    const btnNext = document.getElementById("btn-next");
+    const btnQuit = document.getElementById("btn-quit");
+
+    // Inicialización
+    function init() {
+      if (window.location.protocol === "file:") {
+        localNotice.classList.remove("hidden");
+      }
+
+      renderTopics(SUBDIRECTORIOS);
+
+      topicFilter.addEventListener("input", () => {
+        const q = topicFilter.value.trim().toLowerCase();
+        const filtrados = SUBDIRECTORIOS.filter(dir => dir.toLowerCase().includes(q));
+        renderTopics(filtrados);
+      });
+
+      topicSelect.addEventListener("dblclick", () => {
+        if (topicSelect.value) cargarDesdeServidor(topicSelect.value);
+      });
+
+      btnStart.addEventListener("click", () => {
+        const seleccionado = topicSelect.value;
+        if (!seleccionado) {
+          mostrarEstado("Por favor, selecciona un tema de la lista.", "error");
+          return;
+        }
+        cargarDesdeServidor(seleccionado);
+      });
+
+      btnPickFolder.addEventListener("click", () => folderPicker.click());
+      folderPicker.addEventListener("change", manejarCarpetaLocal);
+
+      btnNext.addEventListener("click", siguientePregunta);
+      btnQuit.addEventListener("click", volverAlMenu);
+      document.getElementById("btn-replay").addEventListener("click", iniciarPartida);
+      document.getElementById("btn-back-menu").addEventListener("click", volverAlMenu);
+    }
+
+    function renderTopics(lista) {
+      topicSelect.innerHTML = "";
+      lista.forEach((dir, idx) => {
+        const opt = document.createElement("option");
+        opt.value = dir;
+        opt.textContent = dir;
+        if (idx === 0) opt.selected = true;
+        topicSelect.appendChild(opt);
+      });
+      topicCount.textContent = lista.length;
+    }
+
+    function mostrarEstado(mensaje, tipo = "info") {
+      setupStatus.textContent = mensaje;
+      setupStatus.className = `status-msg ${tipo === "error" ? "status-error" : "status-info"}`;
+      setupStatus.classList.remove("hidden");
+    }
+
+    function ocultarEstado() {
+      setupStatus.classList.add("hidden");
+    }
+
+    // Descarga flexible priorizando ficheros en MAYÚSCULAS (PREGUN, PREGUN.COP, RESPUES, RESPUES.COP)
+    async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
+      const errores = [];
+      for (const nombre of candidatos) {
+        const url = `./${carpetaCodificada}/${nombre}`;
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (resp.ok) {
+            return await resp.arrayBuffer();
+          }
+          errores.push(`${url} (HTTP ${resp.status})`);
+        } catch (e) {
+          errores.push(`${url} (Error de red)`);
+        }
+      }
+      throw new Error(`No se encontró ningún fichero válido. Rutas probadas: ${errores.join(", ")}`);
+    }
+
+    // Carga vía HTTP/HTTPS desde el subdirectorio seleccionado
+    async function cargarDesdeServidor(carpeta) {
+      ocultarEstado();
+      btnStart.disabled = true;
+      mostrarEstado(`Cargando ficheros de "${carpeta}"...`, "info");
+
+      try {
+        const carpetaCodificada = encodeURIComponent(carpeta);
+
+        const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop"])
+        ]);
+
+        procesarBuffers(carpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
+      } catch (err) {
+        console.error(err);
+        mostrarEstado(
+          `Error al cargar "${carpeta}": ${err.message}`,
+          "error"
+        );
+      } finally {
+        btnStart.disabled = false;
+      }
+    }
+
+    // Carga manual de carpeta en local (file://)
+    async function manejarCarpetaLocal(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      ocultarEstado();
+      const mapFiles = new Map();
+      let nombreCarpeta = "Tema local";
+
+      for (const f of files) {
+        if (f.webkitRelativePath) {
+          const partes = f.webkitRelativePath.split("/");
+          if (partes.length > 1) nombreCarpeta = partes[0];
+        }
+        mapFiles.set(f.name.toUpperCase(), f);
+      }
+
+      const fPregun = mapFiles.get("PREGUN") || mapFiles.get("PREGUN.DAT") || mapFiles.get("PREGUN.TXT");
+      const fPregunCop = mapFiles.get("PREGUN.COP");
+      const fRespues = mapFiles.get("RESPUES") || mapFiles.get("RESPUES.DAT") || mapFiles.get("RESPUES.TXT");
+      const fRespuesCop = mapFiles.get("RESPUES.COP");
+
+      if (!fPregun || !fPregunCop || !fRespues || !fRespuesCop) {
+        mostrarEstado(
+          `Faltan archivos en la carpeta "${nombreCarpeta}". Se requieren: PREGUN, PREGUN.COP, RESPUES y RESPUES.COP.`,
+          "error"
+        );
+        return;
+      }
+
+      try {
+        const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
+          fPregun.arrayBuffer(),
+          fPregunCop.arrayBuffer(),
+          fRespues.arrayBuffer(),
+          fRespuesCop.arrayBuffer()
+        ]);
+        procesarBuffers(nombreCarpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
+      } catch (err) {
+        mostrarEstado(`Error leyendo archivos locales: ${err.message}`, "error");
+      }
+    }
+
+    // Decodificador CP850 / ISO-8859-1 típico de ficheros MS-DOS antiguos
+    function decodificarTexto(uint8Array) {
+      try {
+        const dec = new TextDecoder("ibm850");
+        return dec.decode(uint8Array);
+      } catch (e) {
+        const dec = new TextDecoder("iso-8859-1");
+        return dec.decode(uint8Array);
+      }
+    }
+
+    // Parseo de archivos binarios con índice .COP
+    function parsearTabla(bufDatos, bufCop) {
+      const viewCop = new DataView(bufCop);
+      const bytesDatos = new Uint8Array(bufDatos);
+      const registros = [];
+
+      const numEntradas = Math.floor(bufCop.byteLength / 4);
+      const offsets = [];
+
+      for (let i = 0; i < numEntradas; i++) {
+        offsets.push(viewCop.getUint32(i * 4, true));
+      }
+
+      let esOffsetAcumulado = true;
+      for (let i = 1; i < offsets.length; i++) {
+        if (offsets[i] < offsets[i - 1]) {
+          esOffsetAcumulado = false;
+          break;
+        }
+      }
+
+      if (esOffsetAcumulado && offsets.length > 0) {
+        for (let i = 0; i < offsets.length; i++) {
+          const inicio = i === 0 ? 0 : offsets[i - 1];
+          const fin = offsets[i];
+          if (fin > inicio && fin <= bytesDatos.length) {
+            const slice = bytesDatos.slice(inicio, fin);
+            const texto = decodificarTexto(slice).replace(/\0/g, "").trim();
+            if (texto) registros.push(texto);
+          }
+        }
+      } else {
+        let puntero = 0;
+        for (let i = 0; i < offsets.length; i++) {
+          const len = offsets[i];
+          if (len > 0 && puntero + len <= bytesDatos.length) {
+            const slice = bytesDatos.slice(puntero, puntero + len);
+            const texto = decodificarTexto(slice).replace(/\0/g, "").trim();
+            if (texto) registros.push(texto);
+            puntero += len;
+          }
+        }
+      }
+
+      if (registros.length === 0) {
+        const bruto = decodificarTexto(bytesDatos);
+        return bruto
+          .split(/[\r\n\0]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 1);
+      }
+
+      return registros;
+    }
+
+    // Construcción de preguntas y opciones
+    function procesarBuffers(nombreTema, bufPregun, bufPregunCop, bufRespues, bufRespuesCop) {
+      const listaPreguntas = parsearTabla(bufPregun, bufPregunCop);
+      const listaRespuestas = parsearTabla(bufRespues, bufRespuesCop);
+
+      if (listaPreguntas.length === 0 || listaRespuestas.length === 0) {
+        throw new Error("Los ficheros están vacíos o no tienen un formato reconocible.");
+      }
+
+      const ratio = Math.round(listaRespuestas.length / listaPreguntas.length);
+      const opcionesPorPregunta = ratio >= 2 && ratio <= 6 ? ratio : 3;
+
+      const construidas = [];
+
+      for (let i = 0; i < listaPreguntas.length; i++) {
+        const enunciado = listaPreguntas[i];
+        const baseIdx = i * opcionesPorPregunta;
+        const bloqueResp = listaRespuestas.slice(baseIdx, baseIdx + opcionesPorPregunta);
+
+        if (bloqueResp.length < 2) break;
+
+        let indiceCorrecta = 0;
+        const opcionesLimpias = bloqueResp.map((resp, idx) => {
+          let texto = resp;
+          if (texto.startsWith("*") || texto.startsWith("#")) {
+            indiceCorrecta = idx;
+            texto = texto.substring(1).trim();
+          } else if (texto.endsWith("*") || texto.endsWith("#")) {
+            indiceCorrecta = idx;
+            texto = texto.slice(0, -1).trim();
+          }
+          return texto;
+        });
+
+        construidas.push({
+          numero: i + 1,
+          pregunta: enunciado,
+          opciones: opcionesLimpias,
+          correcta: indiceCorrecta
+        });
+      }
+
+      if (construidas.length === 0) {
+        throw new Error("No se pudieron emparejar preguntas y respuestas.");
+      }
+
+      temaActualNombre = nombreTema;
+      preguntasTema = construidas;
+      ocultarEstado();
+      iniciarPartida();
+    }
+
+    // Mezclar array (Fisher-Yates)
+    function mezclar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function iniciarPartida() {
+      colaPreguntas = mezclar(preguntasTema);
+      indiceActual = 0;
+      aciertos = 0;
+      fallos = 0;
+      vidas = 3;
+
+      screenSetup.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+
+      hudTopicName.textContent = temaActualNombre;
+      mostrarPregunta();
+    }
+
+    function actualizarHUD() {
+      hudProgress.textContent = `${indiceActual + 1} / ${colaPreguntas.length}`;
+      hudScore.textContent = aciertos;
+      hudLives.textContent = "♥".repeat(Math.max(0, vidas)) + "♡".repeat(Math.max(0, 3 - vidas));
+    }
+
+    function mostrarPregunta() {
+      respondida = false;
+      feedbackBar.classList.add("hidden");
+      actualizarHUD();
+
+      preguntaActual = colaPreguntas[indiceActual];
+      questionIdEl.textContent = `Pregunta #${preguntaActual.numero}`;
+      questionTextEl.textContent = preguntaActual.pregunta;
+
+      const opcionesConMarca = preguntaActual.opciones.map((texto, idx) => ({
+        texto,
+        esCorrecta: idx === preguntaActual.correcta
+      }));
+      const opcionesMezcladas = mezclar(opcionesConMarca);
+
+      optionsListEl.innerHTML = "";
+      const letras = ["A", "B", "C", "D", "E", "F"];
+
+      opcionesMezcladas.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.correct = op.esCorrecta ? "1" : "0";
+
+        btn.innerHTML = `<span class="option-letter">${letras[idx] || idx + 1}</span> <span>${escapeHTML(op.texto)}</span>`;
+
+        btn.addEventListener("click", () => seleccionarRespuesta(btn, op.esCorrecta));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function seleccionarRespuesta(botonPulsado, esCorrecta) {
+      if (respondida) return;
+      respondida = true;
+
+      const botones = Array.from(optionsListEl.querySelectorAll(".option-btn"));
+      botones.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === "1") {
+          b.classList.add("correct");
+        }
+      });
+
+      if (esCorrecta) {
+        aciertos++;
+        feedbackText.textContent = "¡Correcto!";
+        feedbackBar.className = "feedback-bar feedback-ok";
+      } else {
+        fallos++;
+        vidas--;
+        botonPulsado.classList.add("wrong");
+        feedbackText.textContent = "Respuesta incorrecta.";
+        feedbackBar.className = "feedback-bar feedback-fail";
+      }
+
+      actualizarHUD();
+      feedbackBar.classList.remove("hidden");
+
+      if (vidas <= 0 || indiceActual + 1 >= colaPreguntas.length) {
+        btnNext.textContent = "Ver resultados ➔";
+      } else {
+        btnNext.textContent = "Siguiente pregunta ➔";
+      }
+    }
+
+    function siguientePregunta() {
+      if (vidas <= 0 || indiceActual + 1 >= colaPreguntas.length) {
+        finalizarPartida();
+        return;
+      }
+      indiceActual++;
+      mostrarPregunta();
+    }
+
+    function finalizarPartida() {
+      screenGame.classList.add("hidden");
+      screenEnd.classList.remove("hidden");
+
+      const totalRespondidas = aciertos + fallos;
+      const porcentaje = totalRespondidas > 0 ? Math.round((aciertos / totalRespondidas) * 100) : 0;
+
+      document.getElementById("end-title").textContent = vidas <= 0 ? "Te has quedado sin vidas" : "¡Tema completado!";
+      document.getElementById("end-subtitle").textContent = `Resumen de tu partida en "${temaActualNombre}"`;
+      document.getElementById("stat-correct").textContent = aciertos;
+      document.getElementById("stat-wrong").textContent = fallos;
+      document.getElementById("stat-percent").textContent = `${porcentaje}%`;
+    }
+
+    function volverAlMenu() {
+      screenGame.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+      ocultarEstado();
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    init();
+  </script>
+</body>
+</html>
