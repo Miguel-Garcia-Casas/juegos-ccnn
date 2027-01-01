@@ -1,967 +1,862 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juego de Tablero Online - Selección de Tema</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Preguntas y Respuestas</title>
   <style>
     :root {
-      --bg: #eef4f8;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --text: #1e293b;
-      --muted: #64748b;
-      --ok: #16a34a;
-      --err: #dc2626;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #475569;
     }
 
-    /* ================= PANTALLA 0: SELECTOR DE TEMAS ================= */
-    #screen-selector {
-      background: var(--card);
-      max-width: 720px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #090d16 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .container {
       width: 100%;
-      padding: 32px 28px;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      margin-top: 10px;
+    }
+
+    header {
       text-align: center;
-      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
     }
-    #screen-selector h1 {
-      margin: 0 0 10px 0;
-      font-size: 1.65rem;
-      color: #1e3a8a;
-    }
-    .selector-desc {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin: 0 0 20px 0;
-      line-height: 1.5;
-    }
-    .topic-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      text-align: left;
-    }
-    .topic-box label {
-      display: block;
-      font-size: 0.92rem;
+
+    header h1 {
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #334155;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .setup-box {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      display: block;
       margin-bottom: 8px;
     }
-    .topic-select {
+
+    .search-input, select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      border: 2px solid #93c5fd;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
-      color: #0f172a;
-      background: #ffffff;
-      outline: none;
       cursor: pointer;
-    }
-    .topic-select:focus { border-color: var(--primary); }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
+      transition: all 0.2s ease;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.98rem;
-      border: none;
-      transition: background 0.15s, transform 0.1s;
+      color: white;
+      width: 100%;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    .status-banner {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      line-height: 1.48;
-      display: none;
-      text-align: left;
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
     }
-    .status-banner.loading { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-    .status-banner.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
 
-    .local-fallback {
-      display: none;
-      margin-top: 14px;
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .local-warning {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--warning);
+      border-radius: 10px;
       padding: 14px;
-      background: #fffbeb;
-      border: 1.5px dashed #f59e0b;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .local-fallback p {
-      margin: 0 0 10px 0;
-      font-size: 0.88rem;
-      color: #92400e;
-      font-weight: 600;
-    }
-    .local-fallback input[type="file"] { display: none; }
-    .btn-local {
-      background: #d97706;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-block;
       font-size: 0.9rem;
+      color: #fde68a;
+      line-height: 1.45;
     }
-    .btn-local:hover { background: #b45309; }
 
-    /* ================= TÍTULO Y BARRA SUPERIOR ================= */
-    .game-main-title {
-      margin: 0 0 8px 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
-      font-weight: 800;
-      color: #1e3a8a;
-      text-align: center;
-    }
-    .game-screen {
-      display: none;
+    .local-file-btn {
+      margin-top: 10px;
+      background: var(--warning);
+      color: #0f172a;
+      font-weight: 700;
       width: 100%;
-      max-width: 1060px;
-      flex-direction: column;
-      align-items: center;
-      animation: fadeIn 0.35s ease-out;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .local-file-btn:hover {
+      background: #d97706;
+      color: #fff;
     }
-    .top-bar {
-      width: 100%;
+
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .status-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    .status-info {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid var(--primary);
+      color: #93c5fd;
+    }
+
+    .hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card);
-      padding: 8px 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      margin-bottom: 10px;
-      font-size: 0.9rem;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      background: #0f172a;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
     }
-    .badge-phase {
-      background: #dbeafe;
-      color: #1e40af;
-      padding: 4px 12px;
-      border-radius: 999px;
+
+    .hud-topic {
       font-weight: 700;
+      color: #60a5fa;
+      font-size: 1rem;
     }
-    .badge-phase.phase2 { background: #fef3c7; color: #92400e; }
-    .btn-top {
-      background: #475569;
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
+
+    .hud-stats {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .btn-top:hover { background: #334155; }
-    .btn-top.restart { background: #0d9488; }
-    .btn-top.restart:hover { background: #0f766e; }
-
-    /* ================= CONTENEDOR DEL TABLERO (1200 x 800) ================= */
-    .board-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      background: #fdfbf2;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-      border: 1px solid #cbd5e1;
-      user-select: none;
-    }
-    .board-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
     }
 
-    /* ================= ELEMENTOS PANTALLA 1 ================= */
-    .pawn-token {
-      position: absolute;
-      width: 4.2%;
-      aspect-ratio: 1 / 1.45;
-      transform: translate(-50%, -82%);
-      left: 23.6%;
-      top: 43.0%;
-      transition: left 0.22s ease-out, top 0.22s ease-out;
-      z-index: 25;
-      pointer-events: none;
-      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.38));
-    }
-    .dice-hitbox {
-      position: absolute;
-      left: 31.0%;
-      top: 30.0%;
-      width: 11.2%;
-      height: 19.5%;
-      background: transparent;
-      border: none;
-      border-radius: 16px;
-      cursor: pointer;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s;
-    }
-    .dice-hitbox:hover { transform: scale(1.06); }
-    .dice-badge {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      background: #2563eb;
-      color: #fff;
-      font-weight: 800;
-      font-size: clamp(0.85rem, 1.5vw, 1.2rem);
-      width: clamp(26px, 3vw, 36px);
-      height: clamp(26px, 3vw, 36px);
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-    }
-    .dice-rolling { animation: shakeDice 0.38s ease-in-out; }
-    @keyframes shakeDice {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-14deg) scale(1.1); }
-      50% { transform: rotate(14deg) scale(1.1); }
-      75% { transform: rotate(-8deg) scale(1.05); }
+    .lives {
+      color: #f87171;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
     }
 
-    .question-overlay-1 {
-      position: absolute;
-      left: 44.2%;
-      top: 24.5%;
-      width: 25.6%;
-      height: 21.5%;
-      padding: 1% 1.4%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: clamp(0.72rem, 1.18vw, 1rem);
-      font-weight: 600;
-      color: #1e293b;
-      line-height: 1.28;
-      overflow-y: auto;
-      z-index: 15;
-    }
-    .congrats-phase2 {
-      color: #dc2626;
-      font-weight: 900;
-      font-size: clamp(0.88rem, 1.42vw, 1.2rem);
-      line-height: 1.3;
-    }
-    .status-overlay-1 {
-      position: absolute;
-      left: 43.5%;
-      top: 47.4%;
-      width: 27.0%;
-      min-height: 5.6%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 19;
-      pointer-events: none;
-    }
-    .score-overlay-1 {
-      position: absolute;
-      left: 73.2%;
-      top: 33.4%;
-      width: 11.8%;
-      height: 10.5%;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(1.45rem, 2.9vw, 2.45rem);
-      font-weight: 900;
-      color: #d97706;
-      text-shadow: 0 2px 0 #ffffff, 0 0 6px rgba(255,255,255,0.85);
-      z-index: 15;
-      pointer-events: none;
-    }
-    .answer-box-1 { position: absolute; left: 45.0%; top: 53.5%; width: 24.0%; height: 5.2%; z-index: 18; }
-    .instruction-overlay-1 {
-      position: absolute;
-      left: 44.5%;
-      top: 59.5%;
-      width: 25.0%;
-      height: 4.6%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 18;
-    }
-
-    /* ================= ELEMENTOS PANTALLA 2 ================= */
-    .earth-pawn {
-      position: absolute;
-      width: 6.2%;
-      aspect-ratio: 1 / 1;
-      transform: translate(-50%, -50%);
-      left: 16.5%;
-      top: 74.8%;
-      transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.35s ease;
-      z-index: 25;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.32));
-    }
-    .question-overlay-2 {
-      position: absolute;
-      left: 33.5%;
-      top: 20.5%;
-      width: 33.0%;
-      height: 24.5%;
-      padding: 1.2% 1.8%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: clamp(0.78rem, 1.28vw, 1.08rem);
-      font-weight: 600;
-      color: #1e293b;
-      line-height: 1.32;
-      overflow-y: auto;
-      z-index: 15;
-    }
-    .status-overlay-2 {
-      position: absolute;
-      left: 34.0%;
-      top: 46.2%;
-      width: 32.0%;
-      min-height: 5.6%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 19;
-      pointer-events: none;
-    }
-    .answer-box-2 { position: absolute; left: 36.5%; top: 52.8%; width: 27.0%; height: 5.4%; z-index: 18; }
-    .instruction-overlay-2 {
-      position: absolute;
-      left: 37.5%;
-      top: 59.0%;
-      width: 25.0%;
-      height: 4.8%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 18;
-    }
-
-    /* CONTROLES COMUNES */
-    .answer-input-field {
-      width: 100%;
-      height: 100%;
-      border: 2px solid #93c5fd;
-      border-radius: 8px;
-      padding: 0 10px;
-      font-size: clamp(0.78rem, 1.22vw, 1.02rem);
-      font-weight: 600;
-      text-align: center;
-      color: #0f172a;
-      background: #ffffff;
-      outline: none;
-    }
-    .answer-input-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
-    .answer-input-field:disabled { background: rgba(255,255,255,0.85); border-color: #cbd5e1; color: #64748b; }
-    .status-word {
-      font-size: clamp(0.88rem, 1.5vw, 1.25rem);
-      font-weight: 900;
-      background: rgba(255,253,232,0.95);
-      padding: 1px 10px;
-      border-radius: 6px;
-    }
-    .status-word.ok { color: #16a34a; }
-    .status-word.err { color: #dc2626; }
-    .correct-answer-reveal {
-      font-size: clamp(0.65rem, 0.96vw, 0.82rem);
-      font-weight: 700;
-      color: #991b1b;
-      background: rgba(254,226,226,0.96);
-      padding: 1px 8px;
-      border-radius: 5px;
-      margin-top: 2px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .instruction-pill {
-      background: #2563eb;
-      color: #ffffff;
-      font-size: clamp(0.72rem, 1.12vw, 0.94rem);
-      font-weight: 700;
-      padding: 4px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      border: none;
-    }
-    .instruction-pill.answer-mode { background: #0d9488; }
-
-    /* ================= PANTALLA 3: GANADOR ================= */
-    #screen-winner {
-      display: none;
-      width: 100%;
-      max-width: 860px;
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ecfdf5 100%);
-      border: 3px solid #f59e0b;
-      border-radius: 24px;
-      padding: 42px 32px;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
-    }
-    .winner-trophy { font-size: 4.5rem; margin-bottom: 12px; }
-    #screen-winner h1 { margin: 0 0 12px 0; font-size: 2.2rem; color: #b45309; }
-    .winner-subtitle { font-size: 1.1rem; color: #334155; margin: 0 0 24px 0; }
-    .winner-stats {
-      display: inline-flex;
-      gap: 32px;
-      background: #ffffff;
-      padding: 18px 36px;
-      border-radius: 16px;
-      border: 2px solid #fde68a;
-      margin-bottom: 24px;
-    }
-    .stat-item span { display: block; font-size: 0.85rem; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
-    .stat-item strong.ok-count { font-size: 2rem; color: #16a34a; font-weight: 900; }
-    .stat-item strong.err-count { font-size: 2rem; color: #dc2626; font-weight: 900; }
-
-    .review-panel {
-      display: none;
-      margin-top: 24px;
-      background: #ffffff;
-      border-radius: 14px;
+    .question-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 20px;
-      text-align: left;
-      border: 1px solid #cbd5e1;
-      max-height: 360px;
-      overflow-y: auto;
+      margin-bottom: 20px;
     }
-    .review-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .review-table th, .review-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    .review-table th { background: #f1f5f9; color: #334155; font-weight: 700; }
 
-    .footer-credit {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #475569;
+    .question-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      line-height: 1.5;
       font-weight: 600;
+      color: #fff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--card-light);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #475569;
+      border-color: var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      background: #0f172a;
+      color: #93c5fd;
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--success);
+      color: #dcfce7;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-bar {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--success);
+      color: #86efac;
+    }
+
+    .feedback-fail {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .summary-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px;
+      }
+      .question-text {
+        font-size: 1.08rem;
+      }
+      .hud {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>Trivial / Test Educativo</h1>
+      <p>Selecciona un tema para comenzar a jugar</p>
+    </header>
 
-  <!-- ================= PANTALLA 0: SELECTOR DE TEMAS ================= -->
-  <div id="screen-selector">
-    <h1>Juego de Biología y Geología · Selección de Tema</h1>
-    <p class="selector-desc">
-      Elige el tema en el menú desplegable para cargar automáticamente sus preguntas y respuestas.
-    </p>
+    <!-- PANTALLA 1: SELECCIÓN DE TEMA -->
+    <section id="screen-setup" class="setup-box">
+      <div id="local-notice" class="local-warning hidden">
+        <strong>Modo local detectado (file://):</strong> Los navegadores bloquean la lectura automática sin servidor web. Selecciona manualmente la carpeta del tema deseado para cargar sus ficheros:
+        <input type="file" id="folder-picker" webkitdirectory directory multiple class="hidden" />
+        <button type="button" id="btn-pick-folder" class="btn local-file-btn">
+          📁 Seleccionar carpeta del tema manualmente
+        </button>
+      </div>
 
-    <div class="topic-box">
-      <label for="temaSelect">Selecciona el subdirectorio / tema (59 disponibles):</label>
-      <select id="temaSelect" class="topic-select"></select>
-    </div>
+      <div>
+        <label for="topic-filter">Buscar tema:</label>
+        <input type="text" id="topic-filter" class="search-input" placeholder="Escribe para filtrar (ej. Anatomia, Historia, Informatica...)" />
+      </div>
 
-    <div class="btn-row">
-      <button id="btnCargarTema" class="btn-primary" onclick="cargarTemaSeleccionado()">
-        ▶ Cargar tema y empezar a jugar
+      <div>
+        <label for="topic-select">Selecciona el subdirectorio / tema (<span id="topic-count">0</span> disponibles):</label>
+        <select id="topic-select" size="8"></select>
+      </div>
+
+      <button type="button" id="btn-start" class="btn btn-primary">
+        ▶ Cargar tema y empezar partida
       </button>
-    </div>
 
-    <div id="loaderStatus" class="status-banner"></div>
+      <div id="setup-status" class="status-msg hidden"></div>
+    </section>
 
-    <div id="localFallback" class="local-fallback">
-      <p id="localFallbackText">Estás abriendo el juego en local sin servidor web. Selecciona manualmente la carpeta elegida:</p>
-      <label for="folderPickerFallback" class="btn-local">📁 Seleccionar subdirectorio en mi equipo</label>
-      <input type="file" id="folderPickerFallback" webkitdirectory directory multiple>
-    </div>
+    <!-- PANTALLA 2: JUEGO -->
+    <section id="screen-game" class="hidden">
+      <div class="hud">
+        <div class="hud-topic" id="hud-topic-name">Tema</div>
+        <div class="hud-stats">
+          <div>Pregunta: <span id="hud-progress">1/10</span></div>
+          <div>Aciertos: <span id="hud-score">0</span></div>
+          <div class="lives" id="hud-lives" title="Vidas restantes">♥♥♥</div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-meta" id="question-id">Pregunta #1</div>
+        <div class="question-text" id="question-text">Cargando pregunta...</div>
+      </div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div id="feedback-bar" class="feedback-bar hidden">
+        <span id="feedback-text"></span>
+        <button type="button" id="btn-next" class="btn btn-primary" style="width: auto;">
+          Siguiente pregunta ➔
+        </button>
+      </div>
+
+      <div style="margin-top: 22px; text-align: right;">
+        <button type="button" id="btn-quit" class="btn btn-secondary">
+          ← Cambiar de tema
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS FINALES -->
+    <section id="screen-end" class="summary-box hidden">
+      <h2 id="end-title">¡Partida terminada!</h2>
+      <p id="end-subtitle" style="color: var(--muted);">Has completado el cuestionario.</p>
+
+      <div class="summary-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-correct" style="color: var(--success);">0</div>
+          <div class="stat-label">Aciertos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-wrong" style="color: var(--danger);">0</div>
+          <div class="stat-label">Fallos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-percent">0%</div>
+          <div class="stat-label">Porcentaje</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-replay" class="btn btn-primary" style="width: auto;">
+          ↻ Jugar este tema otra vez
+        </button>
+        <button type="button" id="btn-back-menu" class="btn btn-secondary">
+          ☰ Elegir otro tema
+        </button>
+      </div>
+    </section>
   </div>
-
-  <!-- ================= PANTALLA 1: CIRCUITO ================= -->
-  <div id="screen-board-1" class="game-screen">
-    <h2 class="game-main-title" id="title-board-1">Juego de Biología</h2>
-    <div class="top-bar">
-      <span class="badge-phase">Fase 1 · Circuito (meta: casilla 17 con ≥ 5 puntos)</span>
-      <span style="font-weight:600; color:#334155;" id="pos-indicator-1">Casilla actual: 1 / 21</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-top restart" onclick="reiniciarJuegoCompleto()">↻ Reiniciar</button>
-        <button class="btn-top" onclick="volverASelector()">📚 Cambiar tema</button>
-      </div>
-    </div>
-
-    <div class="board-wrapper">
-      <svg class="board-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
-        <rect width="1200" height="800" fill="#fdfbf2"/>
-        <g id="svg-cells-1"></g>
-        <path d="M165,332 L212,332 L212,318 L244,344 L212,370 L212,356 L165,356 Z" fill="#f97316" stroke="#9a3412" stroke-width="3"/>
-        <path d="M674,606 L698,606 L698,645 L712,645 L686,675 L660,645 L674,645 Z" fill="#22c55e" stroke="#166534" stroke-width="3"/>
-        <g transform="translate(375, 242)">
-          <rect x="8" y="8" width="114" height="114" rx="22" fill="#cbd5e1"/>
-          <rect x="0" y="0" width="114" height="114" rx="22" fill="#ffffff" stroke="#334155" stroke-width="4"/>
-          <circle cx="30" cy="30" r="10" fill="#1e293b"/>
-          <circle cx="84" cy="30" r="10" fill="#1e293b"/>
-          <circle cx="57" cy="57" r="10" fill="#1e293b"/>
-          <circle cx="30" cy="84" r="10" fill="#1e293b"/>
-          <circle cx="84" cy="84" r="10" fill="#1e293b"/>
-        </g>
-        <rect x="524" y="188" width="320" height="222" rx="18" fill="#e0f2fe" stroke="#2563eb" stroke-width="5"/>
-        <rect x="534" y="198" width="300" height="202" rx="12" fill="#fffdf5" stroke="#93c5fd" stroke-width="2"/>
-        <text x="948" y="254" text-anchor="middle" font-size="30" font-weight="900" fill="#f59e0b" stroke="#92400e" stroke-width="1.5">PUNTOS</text>
-        <rect x="876" y="272" width="144" height="86" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="4"/>
-      </svg>
-
-      <svg class="pawn-token" id="pawn-token-1" viewBox="0 0 64 96">
-        <ellipse cx="32" cy="86" rx="22" ry="7" fill="#d97706"/>
-        <path d="M16 80 C18 60, 24 48, 26 38 L38 38 C40 48, 46 60, 48 80 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
-        <ellipse cx="32" cy="38" rx="11" ry="3.5" fill="#b91c1c"/>
-        <circle cx="32" cy="22" r="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
-      </svg>
-
-      <div class="dice-hitbox" id="dice-hitbox" onclick="tirarDado()" title="Pulsa el dado">
-        <span class="dice-badge" id="dice-badge">1</span>
-      </div>
-
-      <div class="question-overlay-1" id="question-display-1"></div>
-      <div class="status-overlay-1" id="status-display-1"></div>
-      <div class="score-overlay-1" id="score-display-1">0</div>
-
-      <div class="answer-box-1">
-        <input type="text" class="answer-input-field" id="answer-input-1" autocomplete="off" disabled>
-      </div>
-
-      <div class="instruction-overlay-1">
-        <button type="button" class="instruction-pill roll-mode" id="instruction-label-1" onclick="accionInstruccion1()">Pulsa el dado</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= PANTALLA 2: RECTA FINAL ================= -->
-  <div id="screen-board-2" class="game-screen">
-    <h2 class="game-main-title" id="title-board-2">Juego de Biología</h2>
-    <div class="top-bar">
-      <span class="badge-phase phase2">Fase 2 · Recta Final (Si fallas vuelves al inicio)</span>
-      <span style="font-weight:600; color:#334155;" id="pos-indicator-2">Posición: Inicio</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-top restart" onclick="reiniciarJuegoCompleto()">↻ Reiniciar todo</button>
-        <button class="btn-top" onclick="volverASelector()">📚 Cambiar tema</button>
-      </div>
-    </div>
-
-    <div class="board-wrapper">
-      <svg class="board-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
-        <rect width="1200" height="800" fill="#fdfbf2"/>
-        <rect x="380" y="135" width="440" height="240" rx="22" fill="#e6d5b8" stroke="#8c6239" stroke-width="5"/>
-        <rect x="394" y="148" width="412" height="214" rx="14" fill="#fffdf7" stroke="#c4a47c" stroke-width="2.5"/>
-        <g transform="translate(260, 565)">
-          <rect x="-6" y="-6" width="692" height="80" rx="14" fill="#475569"/>
-          <rect x="0" y="0" width="85" height="68" fill="#ef4444"/>
-          <rect x="85" y="0" width="85" height="68" fill="#f97316"/>
-          <rect x="170" y="0" width="85" height="68" fill="#eab308"/>
-          <rect x="255" y="0" width="85" height="68" fill="#22c55e"/>
-          <rect x="340" y="0" width="85" height="68" fill="#14b8a6"/>
-          <rect x="425" y="0" width="85" height="68" fill="#06b6d4"/>
-          <rect x="510" y="0" width="85" height="68" fill="#3b82f6"/>
-          <rect x="595" y="0" width="85" height="68" fill="#8b5cf6"/>
-        </g>
-      </svg>
-
-      <svg class="earth-pawn" id="earth-pawn" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" fill="#2563eb" stroke="#1e293b" stroke-width="3.5"/>
-        <path d="M26,28 C34,20 48,22 50,32 C52,40 42,46 44,55 C46,64 38,74 30,70 C22,66 20,52 24,42 Z" fill="#22c55e"/>
-        <path d="M58,24 C68,22 78,30 76,40 C74,48 64,46 62,54 C60,62 72,66 68,75 C62,82 52,76 54,65 Z" fill="#22c55e"/>
-      </svg>
-
-      <div class="question-overlay-2" id="question-display-2"></div>
-      <div class="status-overlay-2" id="status-display-2"></div>
-
-      <div class="answer-box-2">
-        <input type="text" class="answer-input-field" id="answer-input-2" autocomplete="off">
-      </div>
-
-      <div class="instruction-overlay-2">
-        <button type="button" class="instruction-pill answer-mode" id="instruction-label-2" onclick="comprobarRespuesta2()">Contesta</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= PANTALLA 3: GANADOR ================= -->
-  <div id="screen-winner">
-    <div class="winner-trophy">🏆🌍🎉</div>
-    <h1>¡ENHORABUENA, HAS GANADO!</h1>
-    <p class="winner-subtitle">Has completado todo el recorrido del circuito y has alcanzado la última casilla de la barra multicolor.</p>
-    <div class="winner-stats">
-      <div class="stat-item">
-        <span>Número de aciertos</span>
-        <strong class="ok-count" id="winner-total-hits">0</strong>
-      </div>
-      <div class="stat-item">
-        <span>Número de fallos</span>
-        <strong class="err-count" id="winner-total-misses">0</strong>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn-primary" onclick="reiniciarJuegoCompleto()">↻ Jugar de nuevo este tema</button>
-      <button class="btn-primary" style="background:#059669;" onclick="alternarRepaso()">📋 Ver preguntas y respuestas</button>
-      <button class="btn-primary" style="background:#475569;" onclick="volverASelector()">📚 Elegir otro tema</button>
-    </div>
-
-    <div id="review-panel" class="review-panel">
-      <h3>Listado completo de preguntas y respuestas</h3>
-      <table class="review-table">
-        <thead>
-          <tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
-        </thead>
-        <tbody id="review-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <footer class="footer-credit">
-    Preguntas diseñadas por Miguel García Casas, Catedrático de Instituto de Biología
-  </footer>
 
   <script>
+    // Listado de los 59 subdirectorios en la raíz del proyecto
     const SUBDIRECTORIOS = [
-      "Agentes geologicos externos nivel 1",
-      "Aparato digestivo nivel 1",
-      "Aparato digestivo nivel 2",
-      "Aparatos circulatorios nivel 2",
-      "Aparatos digestivos y fisiologia nivel 2",
-      "Aparatos respiratorios nivel 2",
-      "Artropodos y vertebrados nivel 1",
+      "Acuarios",
+      "Ajedrez",
+      "Anatomia",
+      "Animales domesticos",
+      "Aromas y perfumes",
+      "Astronomia",
       "Atmosfera nivel 1",
-      "Bioquimica nivel 2",
-      "Celula nivel 2",
-      "Coordinacion nerviosa y organos de los sentidos nivel 2",
-      "Coordinacion nerviosa y hormonal nivel 1",
-      "Coordinacion nutricion y reproduccion nivel 1",
-      "Diversidad nivel 1",
-      "Diversidad y ecologia nivel 1",
-      "Ecologia nivel 2",
-      "Ecologia y adaptaciones nivel 1",
-      "Elementos quimicos nivel 1",
-      "Energia nivel 1",
-      "Evolucion nivel 2",
-      "Factores bioticos nivel 1",
-      "Funciones de relacion nivel 1",
-      "Genetica leyes de Mendel nivel 2",
-      "Hidrosfera nivel 1",
-      "Histologia nivel 2",
-      "Hongos nivel 1",
-      "Hormonas nivel 2",
-      "Huesos y musculos nivel 1",
-      "Invertebrados nivel 1",
-      "La Tierra nivel 1",
-      "Luz y sonido nivel 1",
-      "Materia nivel 1",
-      "Medio ambiente y recursos nivel 1",
-      "Metabolismo nivel 2",
-      "Metabolismo avanzado nivel 2",
-      "Metabolismo celular nivel 2",
-      "Meteorizacion y rios nivel 2",
-      "Mezclas nivel 1",
-      "Moleculas nivel 1",
-      "Moleculas nivel 2",
-      "Nutricion en animales nivel 1",
-      "Nutricion en plantas nivel 1",
-      "Nutricion metabolismo nivel 1",
-      "Plantas y hongos nivel 1",
-      "Reproduccion nivel 1",
-      "Reproduccion celular nivel 2",
-      "Respiratorio circulatorio y excretor nivel 1",
-      "Rocas sedimentarias nivel 1",
-      "Salud nivel 1",
-      "Sentidos nivel 1",
-      "Sexo nivel 1 y 2",
-      "Sin esqueleto nivel 1",
-      "Taxonomia nivel 2",
-      "Tectonica nivel 2",
-      "Tierra habitada nivel 1",
-      "Vegetales nivel 1",
-      "Vertebrados nivel 1",
-      "Vida celula nivel 1",
-      "Vida y adaptacion nivel 1"
-];
+      "Atmosfera nivel 2",
+      "Aves",
+      "Banderas",
+      "Capitales del mundo",
+      "Caza",
+      "Ciclismo",
+      "Cine",
+      "Cocteleria",
+      "Comida",
+      "Conducir",
+      "Constelaciones",
+      "Curiosidades",
+      "Deportes",
+      "Dinosaurios",
+      "Ecologia",
+      "Egiptologia",
+      "Electricidad",
+      "Elementos quimicos",
+      "Enologia",
+      "Entomologia",
+      "Escritores",
+      "Espacio",
+      "Filosofia",
+      "Fisica",
+      "Flora y fauna",
+      "Futbol",
+      "Gastronomia",
+      "Geografia",
+      "Geografia de Espana",
+      "Geologia",
+      "Historia",
+      "Historia de Espana",
+      "Historia del arte",
+      "Informatica",
+      "Inventos",
+      "Jardineria",
+      "Literatura",
+      "Mamiferos",
+      "Matematicas",
+      "Medicina",
+      "Mitologia",
+      "Musica",
+      "Musica clasica",
+      "Olimpiadas",
+      "Peces",
+      "Pintura",
+      "Prehistoria",
+      "Refranes",
+      "Religion",
+      "Reptiles",
+      "Sistema solar",
+      "Universo"
+    ];
 
-    const CODIFICACION_VB = "windows-1252";
+    // Estado global del juego
+    let preguntasTema = [];
+    let colaPreguntas = [];
+    let preguntaActual = null;
+    let indiceActual = 0;
+    let aciertos = 0;
+    let fallos = 0;
+    let vidas = 3;
+    let temaActualNombre = "";
+    let respondida = false;
 
-    (function inicializarDesplegable() {
-      const sel = document.getElementById("temaSelect");
-      SUBDIRECTORIOS.forEach(nombreCarpeta => {
-        const opt = document.createElement("option");
-        opt.value = nombreCarpeta;
-        opt.textContent = nombreCarpeta;
-        sel.appendChild(opt);
+    // Referencias DOM
+    const screenSetup = document.getElementById("screen-setup");
+    const screenGame = document.getElementById("screen-game");
+    const screenEnd = document.getElementById("screen-end");
+
+    const localNotice = document.getElementById("local-notice");
+    const folderPicker = document.getElementById("folder-picker");
+    const btnPickFolder = document.getElementById("btn-pick-folder");
+
+    const topicFilter = document.getElementById("topic-filter");
+    const topicSelect = document.getElementById("topic-select");
+    const topicCount = document.getElementById("topic-count");
+    const btnStart = document.getElementById("btn-start");
+    const setupStatus = document.getElementById("setup-status");
+
+    const hudTopicName = document.getElementById("hud-topic-name");
+    const hudProgress = document.getElementById("hud-progress");
+    const hudScore = document.getElementById("hud-score");
+    const hudLives = document.getElementById("hud-lives");
+
+    const questionIdEl = document.getElementById("question-id");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBar = document.getElementById("feedback-bar");
+    const feedbackText = document.getElementById("feedback-text");
+    const btnNext = document.getElementById("btn-next");
+    const btnQuit = document.getElementById("btn-quit");
+
+    // Inicialización
+    function init() {
+      if (window.location.protocol === "file:") {
+        localNotice.classList.remove("hidden");
+      }
+
+      renderTopics(SUBDIRECTORIOS);
+
+      topicFilter.addEventListener("input", () => {
+        const q = topicFilter.value.trim().toLowerCase();
+        const filtrados = SUBDIRECTORIOS.filter(dir => dir.toLowerCase().includes(q));
+        renderTopics(filtrados);
       });
-    })();
 
-    const CASILLAS_P1 = {
-      1:{x:23.6,y:43.0}, 2:{x:25.2,y:31.0}, 3:{x:30.2,y:20.5}, 4:{x:37.4,y:13.0}, 5:{x:45.6,y:9.0},
-      6:{x:54.3,y:8.2}, 7:{x:62.8,y:9.0}, 8:{x:71.2,y:12.7}, 9:{x:79.2,y:18.3}, 10:{x:86.2,y:26.0},
-      11:{x:90.5,y:35.3}, 12:{x:91.9,y:46.0}, 13:{x:89.5,y:56.3}, 14:{x:83.8,y:63.3}, 15:{x:75.8,y:66.9},
-      16:{x:66.5,y:68.3}, 17:{x:57.2,y:68.5}, 18:{x:47.8,y:67.7}, 19:{x:38.8,y:64.7}, 20:{x:30.8,y:59.0}, 21:{x:25.2,y:51.7}
-    };
+      topicSelect.addEventListener("dblclick", () => {
+        if (topicSelect.value) cargarDesdeServidor(topicSelect.value);
+      });
 
-    (function dibujarCasillasSVG1() {
-      const g = document.getElementById("svg-cells-1");
-      const colores = ["#ef4444","#f97316","#f59e0b","#eab308","#84cc16","#22c55e","#10b981","#14b8a6","#06b6d4","#0ea5e9","#3b82f6","#6366f1","#8b5cf6","#a855f7","#d946ef","#ec4899","#22c55e","#14b8a6","#3b82f6","#8b5cf6","#ec4899"];
-      for (let i = 1; i <= 21; i++) {
-        const cx = (CASILLAS_P1[i].x / 100) * 1200;
-        const cy = (CASILLAS_P1[i].y / 100) * 800 + 18;
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("cx", cx); circle.setAttribute("cy", cy);
-        circle.setAttribute("r", i === 17 ? "27" : "23");
-        circle.setAttribute("fill", colores[i - 1]);
-        circle.setAttribute("stroke", i === 17 ? "#fef08a" : "#ffffff");
-        circle.setAttribute("stroke-width", i === 17 ? "4" : "3");
-        g.appendChild(circle);
+      btnStart.addEventListener("click", () => {
+        const seleccionado = topicSelect.value;
+        if (!seleccionado) {
+          mostrarEstado("Por favor, selecciona un tema de la lista.", "error");
+          return;
+        }
+        cargarDesdeServidor(seleccionado);
+      });
 
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.setAttribute("x", cx); text.setAttribute("y", cy + 6);
-        text.setAttribute("text-anchor", "middle"); text.setAttribute("font-size", "17");
-        text.setAttribute("font-weight", "800"); text.setAttribute("fill", "#ffffff");
-        text.textContent = i;
-        g.appendChild(text);
-      }
-    })();
+      btnPickFolder.addEventListener("click", () => folderPicker.click());
+      folderPicker.addEventListener("change", manejarCarpetaLocal);
 
-    const POSICIONES_P2 = {
-      0:{x:16.5,y:74.8}, 1:{x:25.2,y:74.8}, 2:{x:32.3,y:74.8}, 3:{x:39.4,y:74.8}, 4:{x:46.5,y:74.8},
-      5:{x:53.5,y:74.8}, 6:{x:60.6,y:74.8}, 7:{x:67.7,y:74.8}, 8:{x:74.8,y:74.8}
-    };
-    const TOTAL_CASILLAS_P2 = 8;
-
-    let bancoOriginal = [], colaPreguntas = [], preguntaActual = null;
-    let puntuacion = 0, totalAciertos = 0, totalFallos = 0, preguntasContestadasP1 = 0;
-    let transicionTimer = null, posicionP1 = 1, faseP1 = "ROLL", posicionP2 = 0, bloqueadoP2 = false;
-
-    document.getElementById("answer-input-1").addEventListener("keydown", e => { if (e.key === "Enter" && faseP1 === "ANSWER") { e.preventDefault(); comprobarRespuesta1(); } });
-    document.getElementById("answer-input-2").addEventListener("keydown", e => { if (e.key === "Enter" && !bloqueadoP2) { e.preventDefault(); comprobarRespuesta2(); } });
-
-    function parsearCopVB(buffer) {
-      const decoder = new TextDecoder("windows-1252");
-      const texto = decoder.decode(buffer).trim();
-      const nums = texto.match(/\d+/g);
-      if (!nums || nums.length < 2) return null;
-      const recordLength = parseInt(nums[0], 10);
-      const nextRecord = parseInt(nums[1], 10);
-      const totalRegistros = Math.max(0, nextRecord - 1);
-      if (recordLength <= 0 || totalRegistros <= 0) return null;
-      return { recordLength, nextRecord, totalRegistros };
+      btnNext.addEventListener("click", siguientePregunta);
+      btnQuit.addEventListener("click", volverAlMenu);
+      document.getElementById("btn-replay").addEventListener("click", iniciarPartida);
+      document.getElementById("btn-back-menu").addEventListener("click", volverAlMenu);
     }
 
-    function leerRegistrosVB(buffer, meta, encoding) {
-      const view = new DataView(buffer);
-      const bytes = new Uint8Array(buffer);
-      const decoder = new TextDecoder(encoding);
-      const maxPosibles = Math.floor(bytes.length / meta.recordLength);
-      const total = Math.min(meta.totalRegistros, maxPosibles);
-      const lista = [];
-      for (let i = 0; i < total; i++) {
-        const offset = i * meta.recordLength;
-        let strLen = view.getUint16(offset, true);
-        if (strLen > meta.recordLength - 2) strLen = meta.recordLength - 2;
-        const slice = bytes.subarray(offset + 2, offset + 2 + strLen);
-        lista.push(decoder.decode(slice).replace(/\0+$/g, "").trim());
-      }
-      return lista;
+    function renderTopics(lista) {
+      topicSelect.innerHTML = "";
+      lista.forEach((dir, idx) => {
+        const opt = document.createElement("option");
+        opt.value = dir;
+        opt.textContent = dir;
+        if (idx === 0) opt.selected = true;
+        topicSelect.appendChild(opt);
+      });
+      topicCount.textContent = lista.length;
     }
 
+    function mostrarEstado(mensaje, tipo = "info") {
+      setupStatus.textContent = mensaje;
+      setupStatus.className = `status-msg ${tipo === "error" ? "status-error" : "status-info"}`;
+      setupStatus.classList.remove("hidden");
+    }
+
+    function ocultarEstado() {
+      setupStatus.classList.add("hidden");
+    }
+
+    // Descarga flexible buscando variantes de mayúsculas/minúsculas y extensiones en el servidor
     async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
+      const errores = [];
       for (const nombre of candidatos) {
+        const url = `./${carpetaCodificada}/${nombre}`;
         try {
-          const resp = await fetch(`${carpetaCodificada}/${nombre}`, { cache: "no-store" });
+          const resp = await fetch(url, { cache: "no-store" });
           if (resp.ok) {
             return await resp.arrayBuffer();
           }
+          errores.push(`${url} (HTTP ${resp.status})`);
         } catch (e) {
-          // Probar siguiente variante
+          errores.push(`${url} (Error de red)`);
         }
       }
-      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}) en la carpeta.`);
+      throw new Error(`No se encontró ningún fichero válido. Rutas probadas: ${errores.join(", ")}`);
     }
 
-    function mostrarEstadoCarga(html, tipo) {
-      const box = document.getElementById("loaderStatus");
-      box.style.display = "block";
-      box.className = "status-banner " + tipo;
-      box.innerHTML = html;
-    }
-
-    function cargarBuffersEnJuego(carpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop) {
-      const metaP = parsearCopVB(bufPregunCop);
-      const metaR = parsearCopVB(bufRespuesCop);
-      if (!metaP || !metaR) {
-        throw new Error(`Formato no válido en PREGUN.COP o RESPUES.COP dentro de "${carpeta}".`);
-      }
-
-      const preguntas = leerRegistrosVB(bufPregun, metaP, CODIFICACION_VB);
-      const respuestas = leerRegistrosVB(bufRespues, metaR, CODIFICACION_VB);
-
-      const total = Math.max(preguntas.length, respuestas.length);
-      bancoOriginal = [];
-      for (let i = 0; i < total; i++) {
-        if (preguntas[i]) {
-          bancoOriginal.push({
-            num: i + 1,
-            pregunta: preguntas[i],
-            respuesta: respuestas[i] ?? ""
-          });
-        }
-      }
-
-      if (bancoOriginal.length === 0) {
-        throw new Error(`La carpeta "${carpeta}" no contiene preguntas válidas.`);
-      }
-
-      document.title = carpeta;
-      document.getElementById("title-board-1").textContent = carpeta;
-      document.getElementById("title-board-2").textContent = carpeta;
-
-      document.getElementById("loaderStatus").style.display = "none";
-      document.getElementById("localFallback").style.display = "none";
-      reiniciarJuegoCompleto();
-    }
-
-    async function cargarDesdeCarpeta(carpetaRaw) {
-      const carpeta = carpetaRaw.replace(/\.\./g, "").replace(/[\\/]/g, "").trim();
-      if (!carpeta) return;
-
-      const btn = document.getElementById("btnCargarTema");
-      btn.disabled = true;
-      document.getElementById("localFallback").style.display = "none";
-      mostrarEstadoCarga(`⏳ Cargando los 4 ficheros de Visual Basic desde <strong>${carpeta}/</strong>...`, "loading");
+    // Carga vía HTTP/HTTPS desde el subdirectorio seleccionado
+    async function cargarDesdeServidor(carpeta) {
+      ocultarEstado();
+      btnStart.disabled = true;
+      mostrarEstado(`Cargando ficheros de "${carpeta}"...`, "info");
 
       try {
         const carpetaCodificada = encodeURIComponent(carpeta);
+
         const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
-          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun"]),
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "Pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
           fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop", "Pregun.cop"]),
-          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "Respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
           fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop", "Respues.cop"])
         ]);
 
-        cargarBuffersEnJuego(carpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
-        btn.disabled = false;
-
-        if (window.location.protocol.startsWith("http")) {
-          const nuevaUrl = new URL(window.location.href);
-          nuevaUrl.searchParams.set("carpeta", carpeta);
-          window.history.replaceState({}, "", nuevaUrl);
-        }
-
+        procesarBuffers(carpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
       } catch (err) {
-        btn.disabled = false;
-        const esLocal = window.location.protocol === "file:";
-        if (esLocal) {
-          mostrarEstadoCarga(
-            `<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro (funcionará automáticamente en cuanto lo subas a un servidor web o a Netlify).`,
-            "err"
-          );
-          document.getElementById("localFallbackText").textContent = `Para probar ahora en local, selecciona manualmente la carpeta "${carpeta}":`;
-          document.getElementById("localFallback").style.display = "block";
-        } else {
-          mostrarEstadoCarga(
-            `<strong>Error al cargar el tema "${carpeta}":</strong> ${err.message}<br>` +
-            `<small>Comprueba que la carpeta <code>${carpeta}/</code> está subida al servidor junto a <code>index.html</code> y contiene PREGUN, PREGUN.COP, RESPUES y RESPUES.COP.</small>`,
-            "err"
-          );
-        }
+        console.error(err);
+        mostrarEstado(
+          `Error al cargar "${carpeta}": ${err.message}. Comprueba que la carpeta existe en el servidor con ese nombre exacto y que el hosting permite archivos sin extensión (o súbelos como PREGUN.DAT y RESPUES.DAT).`,
+          "error"
+        );
+      } finally {
+        btnStart.disabled = false;
       }
     }
 
-    document.getElementById("folderPickerFallback").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
+    // Carga manual de carpeta en local (file://)
+    async function manejarCarpetaLocal(event) {
+      const files = Array.from(event.target.files || []);
       if (!files.length) return;
-      let fP = null, fPC = null, fR = null, fRC = null;
+
+      ocultarEstado();
+      const mapFiles = new Map();
+      let nombreCarpeta = "Tema local";
+
       for (const f of files) {
-        const n = f.name.toUpperCase();
-        if (n === "PREGUN" || (n.startsWith("PREGUN") && !n.endsWith(".COP"))) fP = f;
-        else if (n === "PREGUN.COP" || (n.startsWith("PREGUN") && n.endsWith(".COP"))) fPC = f;
-        else if (n === "RESPUES" || (n.startsWith("RESPUES") && !n.endsWith(".COP"))) fR = f;
-        else if (n === "RESPUES.COP" || (n.startsWith("RESPUES") && n.endsWith(".COP"))) fRC = f;
+        if (f.webkitRelativePath) {
+          const partes = f.webkitRelativePath.split("/");
+          if (partes.length > 1) nombreCarpeta = partes[0];
+        }
+        mapFiles.set(f.name.toUpperCase(), f);
       }
-      if (!fP || !fPC || !fR || !fRC) {
-        mostrarEstadoCarga("La carpeta seleccionada no contiene los 4 ficheros (PREGUN, PREGUN.COP, RESPUES y RESPUES.COP).", "err");
+
+      const fPregun = mapFiles.get("PREGUN") || mapFiles.get("PREGUN.DAT") || mapFiles.get("PREGUN.TXT");
+      const fPregunCop = mapFiles.get("PREGUN.COP");
+      const fRespues = mapFiles.get("RESPUES") || mapFiles.get("RESPUES.DAT") || mapFiles.get("RESPUES.TXT");
+      const fRespuesCop = mapFiles.get("RESPUES.COP");
+
+      if (!fPregun || !fPregunCop || !fRespues || !fRespuesCop) {
+        mostrarEstado(
+          `Faltan archivos en la carpeta "${nombreCarpeta}". Se requieren: PREGUN, PREGUN.COP, RESPUES y RESPUES.COP.`,
+          "error"
+        );
         return;
       }
+
       try {
-        const [bP, bPC, bR, bRC] = await Promise.all([fP.arrayBuffer(), fPC.arrayBuffer(), fR.arrayBuffer(), fRC.arrayBuffer()]);
-        const nombreCarpeta = files[0].webkitRelativePath ? files[0].webkitRelativePath.split("/")[0] : document.getElementById("temaSelect").value;
-        cargarBuffersEnJuego(nombreCarpeta, bP, bPC, bR, bRC);
+        const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
+          fPregun.arrayBuffer(),
+          fPregunCop.arrayBuffer(),
+          fRespues.arrayBuffer(),
+          fRespuesCop.arrayBuffer()
+        ]);
+        procesarBuffers(nombreCarpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
       } catch (err) {
-        mostrarEstadoCarga(err.message, "err");
+        mostrarEstado(`Error leyendo archivos locales: ${err.message}`, "error");
       }
-    });
-
-    function cargarTemaSeleccionado() {
-      const carpeta = document.getElementById("temaSelect").value;
-      cargarDesdeCarpeta(carpeta);
     }
 
-    function volverASelector() {
-      if (transicionTimer) { clearTimeout(transicionTimer); transicionTimer = null; }
-      mostrarPantalla("screen-selector");
+    // Decodificador CP850 / ISO-8859-1 típico de ficheros MS-DOS antiguos
+    function decodificarTexto(uint8Array) {
+      try {
+        const dec = new TextDecoder("ibm850");
+        return dec.decode(uint8Array);
+      } catch (e) {
+        const dec = new TextDecoder("iso-8859-1");
+        return dec.decode(uint8Array);
+      }
     }
 
-    function normalizarTexto(texto) {
-      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    // Parseo de archivos binarios con índice .COP
+    function parsearTabla(bufDatos, bufCop) {
+      const viewCop = new DataView(bufCop);
+      const bytesDatos = new Uint8Array(bufDatos);
+      const registros = [];
+
+      const numEntradas = Math.floor(bufCop.byteLength / 4);
+      const offsets = [];
+
+      for (let i = 0; i < numEntradas; i++) {
+        offsets.push(viewCop.getUint32(i * 4, true));
+      }
+
+      let esOffsetAcumulado = true;
+      for (let i = 1; i < offsets.length; i++) {
+        if (offsets[i] < offsets[i - 1]) {
+          esOffsetAcumulado = false;
+          break;
+        }
+      }
+
+      if (esOffsetAcumulado && offsets.length > 0) {
+        for (let i = 0; i < offsets.length; i++) {
+          const inicio = i === 0 ? 0 : offsets[i - 1];
+          const fin = offsets[i];
+          if (fin > inicio && fin <= bytesDatos.length) {
+            const slice = bytesDatos.slice(inicio, fin);
+            const texto = decodificarTexto(slice).replace(/\0/g, "").trim();
+            if (texto) registros.push(texto);
+          }
+        }
+      } else {
+        let puntero = 0;
+        for (let i = 0; i < offsets.length; i++) {
+          const len = offsets[i];
+          if (len > 0 && puntero + len <= bytesDatos.length) {
+            const slice = bytesDatos.slice(puntero, puntero + len);
+            const texto = decodificarTexto(slice).replace(/\0/g, "").trim();
+            if (texto) registros.push(texto);
+            puntero += len;
+          }
+        }
+      }
+
+      if (registros.length === 0) {
+        const bruto = decodificarTexto(bytesDatos);
+        return bruto
+          .split(/[\r\n\0]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 1);
+      }
+
+      return registros;
     }
 
-    function barajarArray(arr) {
-      const copia = [...arr];
+    // Construcción de preguntas y opciones
+    function procesarBuffers(nombreTema, bufPregun, bufPregunCop, bufRespues, bufRespuesCop) {
+      const listaPreguntas = parsearTabla(bufPregun, bufPregunCop);
+      const listaRespuestas = parsearTabla(bufRespues, bufRespuesCop);
+
+      if (listaPreguntas.length === 0 || listaRespuestas.length === 0) {
+        throw new Error("Los ficheros están vacíos o no tienen un formato reconocible.");
+      }
+
+      const ratio = Math.round(listaRespuestas.length / listaPreguntas.length);
+      const opcionesPorPregunta = ratio >= 2 && ratio <= 6 ? ratio : 3;
+
+      const construidas = [];
+
+      for (let i = 0; i < listaPreguntas.length; i++) {
+        const enunciado = listaPreguntas[i];
+        const baseIdx = i * opcionesPorPregunta;
+        const bloqueResp = listaRespuestas.slice(baseIdx, baseIdx + opcionesPorPregunta);
+
+        if (bloqueResp.length < 2) break;
+
+        let indiceCorrecta = 0;
+        const opcionesLimpias = bloqueResp.map((resp, idx) => {
+          let texto = resp;
+          if (texto.startsWith("*") || texto.startsWith("#")) {
+            indiceCorrecta = idx;
+            texto = texto.substring(1).trim();
+          } else if (texto.endsWith("*") || texto.endsWith("#")) {
+            indiceCorrecta = idx;
+            texto = texto.slice(0, -1).trim();
+          }
+          return texto;
+        });
+
+        construidas.push({
+          numero: i + 1,
+          pregunta: enunciado,
+          opciones: opcionesLimpias,
+          correcta: indiceCorrecta
+        });
+      }
+
+      if (construidas.length === 0) {
+        throw new Error("No se pudieron emparejar preguntas y respuestas.");
+      }
+
+      temaActualNombre = nombreTema;
+      preguntasTema = construidas;
+      ocultarEstado();
+      iniciarPartida();
+    }
+
+    // Mezclar array (Fisher-Yates)
+    function mezclar(array) {
+      const copia = [...array];
       for (let i = copia.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copia[i], copia[j]] = [copia[j], copia[i]];
@@ -969,239 +864,129 @@
       return copia;
     }
 
-    function obtenerSiguientePregunta() {
-      if (colaPreguntas.length === 0) colaPreguntas = barajarArray(bancoOriginal);
-      return colaPreguntas.pop();
+    function iniciarPartida() {
+      colaPreguntas = mezclar(preguntasTema);
+      indiceActual = 0;
+      aciertos = 0;
+      fallos = 0;
+      vidas = 3;
+
+      screenSetup.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+
+      hudTopicName.textContent = temaActualNombre;
+      mostrarPregunta();
     }
 
-    function mostrarPantalla(id) {
-      document.getElementById("screen-selector").style.display = "none";
-      document.getElementById("screen-board-1").style.display = "none";
-      document.getElementById("screen-board-2").style.display = "none";
-      document.getElementById("screen-winner").style.display = "none";
-      const target = document.getElementById(id);
-      target.style.display = (id === "screen-selector" || id === "screen-winner") ? "block" : "flex";
+    function actualizarHUD() {
+      hudProgress.textContent = `${indiceActual + 1} / ${colaPreguntas.length}`;
+      hudScore.textContent = aciertos;
+      hudLives.textContent = "♥".repeat(Math.max(0, vidas)) + "♡".repeat(Math.max(0, 3 - vidas));
     }
 
-    function reiniciarJuegoCompleto() {
-      if (transicionTimer) { clearTimeout(transicionTimer); transicionTimer = null; }
-      colaPreguntas = barajarArray(bancoOriginal);
-      preguntaActual = null;
-      puntuacion = 0; totalAciertos = 0; totalFallos = 0; preguntasContestadasP1 = 0;
-      posicionP1 = 1; faseP1 = "ROLL";
+    function mostrarPregunta() {
+      respondida = false;
+      feedbackBar.classList.add("hidden");
+      actualizarHUD();
 
-      moverFichaP1(1);
-      document.getElementById("score-display-1").textContent = "0";
-      document.getElementById("question-display-1").innerHTML = "";
-      document.getElementById("status-display-1").innerHTML = "";
-      document.getElementById("dice-badge").style.display = "none";
-      document.getElementById("review-panel").style.display = "none";
+      preguntaActual = colaPreguntas[indiceActual];
+      questionIdEl.textContent = `Pregunta #${preguntaActual.numero}`;
+      questionTextEl.textContent = preguntaActual.pregunta;
 
-      const input1 = document.getElementById("answer-input-1");
-      input1.value = "";
-      input1.disabled = true;
+      const opcionesConMarca = preguntaActual.opciones.map((texto, idx) => ({
+        texto,
+        esCorrecta: idx === preguntaActual.correcta
+      }));
+      const opcionesMezcladas = mezclar(opcionesConMarca);
 
-      actualizarInstruccion1("Pulsa el dado", "ROLL");
-      mostrarPantalla("screen-board-1");
-    }
+      optionsListEl.innerHTML = "";
+      const letras = ["A", "B", "C", "D", "E", "F"];
 
-    function moverFichaP1(casilla) {
-      const coords = CASILLAS_P1[casilla] || CASILLAS_P1[1];
-      const pawn = document.getElementById("pawn-token-1");
-      document.getElementById("pos-indicator-1").textContent = `Casilla actual: ${casilla} / 21`;
-      pawn.style.left = coords.x + "%";
-      pawn.style.top = coords.y + "%";
-    }
+      opcionesMezcladas.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.correct = op.esCorrecta ? "1" : "0";
 
-    function avanzarPasoAPasoP1(pasos, alTerminar) {
-      let restantes = pasos;
-      function paso() {
-        if (restantes <= 0) { alTerminar(); return; }
-        posicionP1 = (posicionP1 % 21) + 1;
-        moverFichaP1(posicionP1);
-        restantes--;
-        setTimeout(paso, 220);
-      }
-      paso();
-    }
+        btn.innerHTML = `<span class="option-letter">${letras[idx] || idx + 1}</span> <span>${escapeHTML(op.texto)}</span>`;
 
-    function actualizarInstruccion1(texto, modo) {
-      const btn = document.getElementById("instruction-label-1");
-      btn.textContent = texto;
-      btn.className = "instruction-pill " + (modo === "ROLL" ? "roll-mode" : "answer-mode");
-    }
-
-    function anunciarPasoSegundaPantalla() {
-      faseP1 = "TRANSITION";
-      const input1 = document.getElementById("answer-input-1");
-      input1.value = "";
-      input1.disabled = true;
-      document.getElementById("question-display-1").innerHTML = `<span class="congrats-phase2">ENHORABUENA PASAS A LA SEGUNDA PANTALLA</span>`;
-      transicionTimer = setTimeout(() => { transicionTimer = null; iniciarPantalla2(); }, 4000);
-    }
-
-    function accionInstruccion1() {
-      if (faseP1 === "ROLL") tirarDado();
-      else if (faseP1 === "ANSWER") comprobarRespuesta1();
-    }
-
-    function tirarDado() {
-      if (faseP1 !== "ROLL") return;
-      faseP1 = "MOVING";
-
-      let tirada;
-      if (preguntasContestadasP1 > 35 && puntuacion > 4 && posicionP1 >= 12 && posicionP1 < 18) {
-        tirada = (posicionP1 === 17) ? 0 : (17 - posicionP1);
-      } else {
-        tirada = Math.floor(Math.random() * 6) + 1;
-      }
-
-      const diceBox = document.getElementById("dice-hitbox");
-      const diceBadge = document.getElementById("dice-badge");
-      diceBox.classList.remove("dice-rolling");
-      void diceBox.offsetWidth;
-      diceBox.classList.add("dice-rolling");
-
-      if (tirada > 0) {
-        diceBadge.textContent = tirada;
-        diceBadge.style.display = "flex";
-      }
-      document.getElementById("status-display-1").innerHTML = "";
-
-      avanzarPasoAPasoP1(tirada, () => {
-        if (puntuacion >= 5 && posicionP1 === 17) {
-          anunciarPasoSegundaPantalla();
-          return;
-        }
-        preguntaActual = obtenerSiguientePregunta();
-        document.getElementById("question-display-1").textContent = preguntaActual.pregunta;
-        faseP1 = "ANSWER";
-        actualizarInstruccion1("Contesta", "ANSWER");
-        const input1 = document.getElementById("answer-input-1");
-        input1.value = "";
-        input1.disabled = false;
-        input1.focus();
+        btn.addEventListener("click", () => seleccionarRespuesta(btn, op.esCorrecta));
+        optionsListEl.appendChild(btn);
       });
     }
 
-    function comprobarRespuesta1() {
-      if (faseP1 !== "ANSWER" || !preguntaActual) return;
-      const input1 = document.getElementById("answer-input-1");
-      const respUsuario = normalizarTexto(input1.value);
-      if (!respUsuario) { input1.focus(); return; }
+    function seleccionarRespuesta(botonPulsado, esCorrecta) {
+      if (respondida) return;
+      respondida = true;
 
-      preguntasContestadasP1 += 1;
-      const respCorrectaNorm = normalizarTexto(preguntaActual.respuesta);
-      const statusDiv = document.getElementById("status-display-1");
+      const botones = Array.from(optionsListEl.querySelectorAll(".option-btn"));
+      botones.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === "1") {
+          b.classList.add("correct");
+        }
+      });
 
-      if (respUsuario === respCorrectaNorm) {
-        puntuacion += 1; totalAciertos += 1;
-        statusDiv.innerHTML = `<span class="status-word ok">CORRECTO</span>`;
+      if (esCorrecta) {
+        aciertos++;
+        feedbackText.textContent = "¡Correcto!";
+        feedbackBar.className = "feedback-bar feedback-ok";
       } else {
-        puntuacion -= 1; totalFallos += 1;
-        statusDiv.innerHTML = `<span class="status-word err">INCORRECTO</span><span class="correct-answer-reveal">Correcta: ${preguntaActual.respuesta}</span>`;
+        fallos++;
+        vidas--;
+        botonPulsado.classList.add("wrong");
+        feedbackText.textContent = "Respuesta incorrecta.";
+        feedbackBar.className = "feedback-bar feedback-fail";
       }
 
-      document.getElementById("score-display-1").textContent = puntuacion;
-      input1.disabled = true;
+      actualizarHUD();
+      feedbackBar.classList.remove("hidden");
 
-      if (puntuacion >= 5 && posicionP1 === 17) {
-        anunciarPasoSegundaPantalla();
+      if (vidas <= 0 || indiceActual + 1 >= colaPreguntas.length) {
+        btnNext.textContent = "Ver resultados ➔";
+      } else {
+        btnNext.textContent = "Siguiente pregunta ➔";
+      }
+    }
+
+    function siguientePregunta() {
+      if (vidas <= 0 || indiceActual + 1 >= colaPreguntas.length) {
+        finalizarPartida();
         return;
       }
-
-      faseP1 = "ROLL";
-      actualizarInstruccion1("Pulsa el dado", "ROLL");
+      indiceActual++;
+      mostrarPregunta();
     }
 
-    function iniciarPantalla2() {
-      posicionP2 = 0; bloqueadoP2 = false;
-      moverFichaP2(0);
-      document.getElementById("status-display-2").innerHTML = "";
-      mostrarPantalla("screen-board-2");
-      cargarSiguientePreguntaP2();
+    function finalizarPartida() {
+      screenGame.classList.add("hidden");
+      screenEnd.classList.remove("hidden");
+
+      const totalRespondidas = aciertos + fallos;
+      const porcentaje = totalRespondidas > 0 ? Math.round((aciertos / totalRespondidas) * 100) : 0;
+
+      document.getElementById("end-title").textContent = vidas <= 0 ? "Te has quedado sin vidas" : "¡Tema completado!";
+      document.getElementById("end-subtitle").textContent = `Resumen de tu partida en "${temaActualNombre}"`;
+      document.getElementById("stat-correct").textContent = aciertos;
+      document.getElementById("stat-wrong").textContent = fallos;
+      document.getElementById("stat-percent").textContent = `${porcentaje}%`;
     }
 
-    function moverFichaP2(pos) {
-      const coords = POSICIONES_P2[pos] || POSICIONES_P2[0];
-      const earth = document.getElementById("earth-pawn");
-      earth.style.left = coords.x + "%";
-      earth.style.top = coords.y + "%";
-      document.getElementById("pos-indicator-2").textContent = pos === 0 ? "Posición: Inicio (izquierda de la barra)" : `Casilla: ${pos} / ${TOTAL_CASILLAS_P2}`;
+    function volverAlMenu() {
+      screenGame.classList.add("hidden");
+      screenEnd.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+      ocultarEstado();
     }
 
-    function cargarSiguientePreguntaP2() {
-      preguntaActual = obtenerSiguientePregunta();
-      document.getElementById("question-display-2").textContent = preguntaActual.pregunta;
-      const input2 = document.getElementById("answer-input-2");
-      input2.value = "";
-      input2.disabled = false;
-      input2.focus();
-      bloqueadoP2 = false;
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
     }
 
-    function comprobarRespuesta2() {
-      if (bloqueadoP2 || !preguntaActual) return;
-      const input2 = document.getElementById("answer-input-2");
-      const respUsuario = normalizarTexto(input2.value);
-      if (!respUsuario) { input2.focus(); return; }
-
-      bloqueadoP2 = true;
-      input2.disabled = true;
-
-      const respCorrectaNorm = normalizarTexto(preguntaActual.respuesta);
-      const statusDiv = document.getElementById("status-display-2");
-
-      if (respUsuario === respCorrectaNorm) {
-        puntuacion += 1; totalAciertos += 1; posicionP2 += 1;
-        statusDiv.innerHTML = `<span class="status-word ok">CORRECTO</span>`;
-        moverFichaP2(posicionP2);
-
-        if (posicionP2 >= TOTAL_CASILLAS_P2) {
-          setTimeout(() => {
-            document.getElementById("winner-total-hits").textContent = totalAciertos;
-            document.getElementById("winner-total-misses").textContent = totalFallos;
-            mostrarPantalla("screen-winner");
-          }, 900);
-          return;
-        }
-        setTimeout(() => { statusDiv.innerHTML = ""; cargarSiguientePreguntaP2(); }, 900);
-      } else {
-        puntuacion = 0; totalFallos += 1; posicionP2 = 0;
-        statusDiv.innerHTML = `<span class="status-word err">INCORRECTO</span><span class="correct-answer-reveal">Correcta: ${preguntaActual.respuesta}</span>`;
-        moverFichaP2(0);
-        setTimeout(() => { statusDiv.innerHTML = ""; cargarSiguientePreguntaP2(); }, 1500);
-      }
-    }
-
-    function alternarRepaso() {
-      const panel = document.getElementById("review-panel");
-      if (panel.style.display === "block") { panel.style.display = "none"; return; }
-      const tbody = document.getElementById("review-tbody");
-      tbody.innerHTML = "";
-      bancoOriginal.forEach(item => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td><strong>${item.num}</strong></td><td>${item.pregunta}</td><td style="color:#166534; font-weight:700;">${item.respuesta}</td>`;
-        tbody.appendChild(tr);
-      });
-      panel.style.display = "block";
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(window.location.search);
-      const carpetaUrl = params.get("carpeta");
-
-      if (carpetaUrl) {
-        const sel = document.getElementById("temaSelect");
-        for (let i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].value.toLowerCase() === carpetaUrl.toLowerCase()) {
-            sel.selectedIndex = i;
-            break;
-          }
-        }
-        cargarDesdeCarpeta(carpetaUrl);
-      }
-    });
+    init();
   </script>
 </body>
 </html>
