@@ -109,6 +109,7 @@
       line-height: 1.48;
       display: none;
       text-align: left;
+      word-break: break-word;
     }
     .status-banner.loading { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .status-banner.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
@@ -733,7 +734,7 @@
       "Vertebrados nivel 1",
       "Vida celula nivel 1",
       "Vida y adaptacion nivel 1"
-];
+    ];
 
     const CODIFICACION_VB = "windows-1252";
 
@@ -820,17 +821,20 @@
     }
 
     async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
+      const errores = [];
       for (const nombre of candidatos) {
+        const url = `./${carpetaCodificada}/${nombre}`;
         try {
-          const resp = await fetch(`${carpetaCodificada}/${nombre}`, { cache: "no-store" });
+          const resp = await fetch(url, { cache: "no-store" });
           if (resp.ok) {
             return await resp.arrayBuffer();
           }
+          errores.push(`${url} (HTTP ${resp.status})`);
         } catch (e) {
-          // Probar siguiente variante
+          errores.push(`${url} (Error de red)`);
         }
       }
-      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}) en la carpeta.`);
+      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}). Rutas probadas: ${errores[0]}`);
     }
 
     function mostrarEstadoCarga(html, tipo) {
@@ -887,9 +891,9 @@
       try {
         const carpetaCodificada = encodeURIComponent(carpeta);
         const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
-          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun"]),
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "Pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
           fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop", "Pregun.cop"]),
-          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "Respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
           fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop", "Respues.cop"])
         ]);
 
@@ -907,7 +911,7 @@
         const esLocal = window.location.protocol === "file:";
         if (esLocal) {
           mostrarEstadoCarga(
-            `<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro (funcionará automáticamente en cuanto lo subas a un servidor web o a Netlify).`,
+            `<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro (funcionará automáticamente en cuanto lo subas a un servidor web o a GitHub Pages).`,
             "err"
           );
           document.getElementById("localFallbackText").textContent = `Para probar ahora en local, selecciona manualmente la carpeta "${carpeta}":`;
@@ -955,20 +959,22 @@
       if (transicionTimer) { clearTimeout(transicionTimer); transicionTimer = null; }
       mostrarPantalla("screen-selector");
     }
-function textoConPista(pregunta, respuesta) {
-  const palabras = (respuesta || "").trim().split(/\s+/).filter(Boolean);
-  if (palabras.length === 0) return pregunta;
-  let pista = "";
-  if (palabras.length === 1) {
-    const n = palabras[0].length;
-    pista = n === 1 ? "Pista: 1 letra" : `Pista: ${n} letras`;
-  } else {
-    const nums = palabras.map(p => p.length);
-    const ult = nums.pop();
-    pista = `Pista: ${nums.join(", ")} y ${ult} letras`;
-  }
-  return `${pregunta}\n(${pista})`;
-}
+
+    function textoConPista(pregunta, respuesta) {
+      const palabras = (respuesta || "").trim().split(/\s+/).filter(Boolean);
+      if (palabras.length === 0) return pregunta;
+      let pista = "";
+      if (palabras.length === 1) {
+        const n = palabras[0].length;
+        pista = n === 1 ? "Pista: 1 letra" : `Pista: ${n} letras`;
+      } else {
+        const nums = palabras.map(p => p.length);
+        const ult = nums.pop();
+        pista = `Pista: ${nums.join(", ")} y ${ult} letras`;
+      }
+      return `${pregunta}\n(${pista})`;
+    }
+
     function normalizarTexto(texto) {
       return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     }

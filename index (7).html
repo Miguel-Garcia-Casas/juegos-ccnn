@@ -80,6 +80,7 @@
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #bae6fd;
+      word-break: break-word;
     }
     .status-banner.error {
       background: rgba(239, 68, 68, 0.15);
@@ -91,6 +92,34 @@
       border-color: #22c55e;
       color: #86efac;
     }
+
+    .local-fallback {
+      display: none;
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .local-fallback p {
+      margin: 0 0 10px 0;
+      font-size: 0.88rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .local-fallback input[type="file"] { display: none; }
+    .btn-local {
+      background: #d97706;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+    .btn-local:hover { background: #b45309; }
 
     .btn-play {
       display: inline-block;
@@ -165,7 +194,7 @@
 
     /* ================= PANTALLA 1: FONDO MARINO ================= */
     #scene-1 {
-      background-image: url('submarino volveremos.jpg'), linear-gradient(180deg, #bae6fd 0%, #38bdf8 11%, #0284c7 13%, #0369a1 35%, #0c4a6e 65%, #082f49 88%, #0f172a 100%);
+      background-image: url('./submarino%20volveremos.jpg'), linear-gradient(180deg, #bae6fd 0%, #38bdf8 11%, #0284c7 13%, #0369a1 35%, #0c4a6e 65%, #082f49 88%, #0f172a 100%);
     }
     .waypoint {
       position: absolute;
@@ -196,7 +225,7 @@
 
     /* ================= PANTALLA 2: 4 ARCHIPIÉLAGOS ================= */
     #scene-2 {
-      background-image: url('archipielagos.jpg'), radial-gradient(circle at center, #0369a1 0%, #0c4a6e 60%, #082f49 100%);
+      background-image: url('./archipielagos.jpg'), radial-gradient(circle at center, #0369a1 0%, #0c4a6e 60%, #082f49 100%);
     }
 
     .arch-label {
@@ -433,7 +462,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 10px;
-      background-image: url('submarinos subiendo.jpg'), linear-gradient(180deg, #0284c7 0%, #0c4a6e 50%, #082f49 100%);
+      background-image: url('./submarinos%20subiendo.jpg'), linear-gradient(180deg, #0284c7 0%, #0c4a6e 50%, #082f49 100%);
       background-size: 100% 100%;
       background-position: center;
       border: 1px solid #334155;
@@ -474,6 +503,12 @@
       Conectando con el banco de preguntas...
     </div>
 
+    <div id="localFallback" class="local-fallback">
+      <p id="localFallbackText">Estás abriendo el juego en local sin servidor web. Selecciona manualmente la carpeta elegida:</p>
+      <label for="folderPickerFallback" class="btn-local">📁 Seleccionar subdirectorio en mi equipo</label>
+      <input type="file" id="folderPickerFallback" webkitdirectory directory multiple>
+    </div>
+
     <button type="button" id="btn-start-online" class="btn-play" disabled onclick="irAPantalla1()">
       ▶ Comenzar Misión
     </button>
@@ -489,7 +524,7 @@
   <div id="screen-board-1" class="game-screen">
     <div class="scene-container" id="scene-1">
       <div id="waypoints-layer"></div>
-      <img id="sub-player-1" src="icono submarino.jpg" alt="Submarino ascendiendo" />
+      <img id="sub-player-1" src="./icono%20submarino.jpg" alt="Submarino ascendiendo" />
 
       <div class="hud-overlay hud-pos-p1">
         <div class="hud-header">
@@ -697,17 +732,63 @@
       return lista;
     }
 
-    async function fetchArchivoEnCarpeta(carpeta, nombresPosibles) {
-      const rutaBase = encodeURIComponent(carpeta);
-      for (const nombre of nombresPosibles) {
+    async function fetchFicheroFlexible(carpetaCodificada, candidatos) {
+      const errores = [];
+      for (const nombre of candidatos) {
+        const url = `./${carpetaCodificada}/${nombre}`;
         try {
-          const resp = await fetch(rutaBase + "/" + nombre);
+          const resp = await fetch(url, { cache: "no-store" });
           if (resp.ok) {
             return await resp.arrayBuffer();
           }
-        } catch (e) {}
+          errores.push(`${url} (HTTP ${resp.status})`);
+        } catch (e) {
+          errores.push(`${url} (Error de red)`);
+        }
       }
-      return null;
+      throw new Error(`No se encontró ningún archivo (${candidatos.join(" / ")}). Rutas probadas: ${errores[0]}`);
+    }
+
+    function procesarBuffersTema(nombreCarpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop) {
+      const statusEl = document.getElementById("online-status");
+      const btnStart = document.getElementById("btn-start-online");
+
+      const metaP = parsearCopVB(bufPregunCop);
+      const metaR = parsearCopVB(bufRespuesCop);
+
+      if (!metaP || !metaR) {
+        statusEl.className = "status-banner error";
+        statusEl.textContent = "Error al interpretar los ficheros .cop en la carpeta seleccionada.";
+        return;
+      }
+
+      const preguntas = leerRegistrosVB(bufPregun, metaP, ENCODING_SERVIDOR);
+      const respuestas = leerRegistrosVB(bufRespues, metaR, ENCODING_SERVIDOR);
+
+      const total = Math.max(preguntas.length, respuestas.length);
+      bancoOriginal = [];
+      for (let j = 0; j < total; j++) {
+        if (preguntas[j]) {
+          bancoOriginal.push({
+            num: j + 1,
+            pregunta: preguntas[j],
+            respuesta: respuestas[j] ?? ""
+          });
+        }
+      }
+
+      if (bancoOriginal.length === 0) {
+        statusEl.className = "status-banner error";
+        statusEl.textContent = "El banco de preguntas de este tema está vacío.";
+        return;
+      }
+
+      colaPreguntas = [];
+      document.getElementById("localFallback").style.display = "none";
+      document.getElementById("active-topic-badge").textContent = "· " + nombreCarpeta;
+      statusEl.className = "status-banner ready";
+      statusEl.textContent = "✔ Tema listo: " + nombreCarpeta + " (" + bancoOriginal.length + " preguntas cargadas)";
+      btnStart.disabled = false;
     }
 
     /* ================= INICIALIZACIÓN DE SELECTOR Y CARGA DESDE SUBDIRECTORIO ================= */
@@ -723,9 +804,14 @@
       });
 
       const params = new URLSearchParams(window.location.search);
-      const temaUrl = params.get("tema");
-      if (temaUrl && LISTA_TEMAS.includes(temaUrl)) {
-        select.value = temaUrl;
+      const temaUrl = params.get("tema") || params.get("carpeta");
+      if (temaUrl) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.toLowerCase() === temaUrl.toLowerCase()) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
       }
 
       select.addEventListener("change", () => {
@@ -735,68 +821,74 @@
       cargarTemaSeleccionado(select.value);
     }
 
-    async function cargarTemaSeleccionado(nombreCarpeta) {
+    async function cargarTemaSeleccionado(nombreCarpetaRaw) {
+      const nombreCarpeta = nombreCarpetaRaw.replace(/\.\./g, "").replace(/[\\/]/g, "").trim();
+      if (!nombreCarpeta) return;
+
       const statusEl = document.getElementById("online-status");
       const btnStart = document.getElementById("btn-start-online");
       btnStart.disabled = true;
+      document.getElementById("localFallback").style.display = "none";
 
       statusEl.className = "status-banner";
-      statusEl.textContent = "Cargando preguntas de: " + nombreCarpeta + "...";
+      statusEl.textContent = "⏳ Cargando preguntas de: " + nombreCarpeta + "...";
       document.getElementById("active-topic-badge").textContent = "· " + nombreCarpeta;
 
       try {
+        const carpetaCodificada = encodeURIComponent(nombreCarpeta);
         const [bufPregun, bufPregunCop, bufRespues, bufRespuesCop] = await Promise.all([
-          fetchArchivoEnCarpeta(nombreCarpeta, ["pregun", "PREGUN"]),
-          fetchArchivoEnCarpeta(nombreCarpeta, ["pregun.cop", "PREGUN.COP"]),
-          fetchArchivoEnCarpeta(nombreCarpeta, ["respues", "RESPUES"]),
-          fetchArchivoEnCarpeta(nombreCarpeta, ["respues.cop", "RESPUES.COP"])
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN", "pregun", "Pregun", "PREGUN.DAT", "pregun.dat", "PREGUN.TXT", "pregun.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["PREGUN.COP", "pregun.cop", "Pregun.cop"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES", "respues", "Respues", "RESPUES.DAT", "respues.dat", "RESPUES.TXT", "respues.txt"]),
+          fetchFicheroFlexible(carpetaCodificada, ["RESPUES.COP", "respues.cop", "Respues.cop"])
         ]);
 
-        if (!bufPregun || !bufPregunCop || !bufRespues || !bufRespuesCop) {
-          statusEl.className = "status-banner error";
-          statusEl.innerHTML = "<strong>No se pudieron leer los ficheros de:</strong> <code>" + nombreCarpeta + "/</code><br>Comprueba que la carpeta contiene <code>pregun</code>, <code>pregun.cop</code>, <code>respues</code> y <code>respues.cop</code>.";
-          return;
+        procesarBuffersTema(nombreCarpeta, bufPregun, bufPregunCop, bufRespues, bufRespuesCop);
+
+        if (window.location.protocol.startsWith("http")) {
+          const nuevaUrl = new URL(window.location.href);
+          nuevaUrl.searchParams.set("tema", nombreCarpeta);
+          window.history.replaceState({}, "", nuevaUrl);
         }
-
-        const metaP = parsearCopVB(bufPregunCop);
-        const metaR = parsearCopVB(bufRespuesCop);
-
-        if (!metaP || !metaR) {
-          statusEl.className = "status-banner error";
-          statusEl.textContent = "Error al interpretar los ficheros .cop en la carpeta seleccionada.";
-          return;
-        }
-
-        const preguntas = leerRegistrosVB(bufPregun, metaP, ENCODING_SERVIDOR);
-        const respuestas = leerRegistrosVB(bufRespues, metaR, ENCODING_SERVIDOR);
-
-        const total = Math.max(preguntas.length, respuestas.length);
-        bancoOriginal = [];
-        for (let j = 0; j < total; j++) {
-          if (preguntas[j]) {
-            bancoOriginal.push({
-              num: j + 1,
-              pregunta: preguntas[j],
-              respuesta: respuestas[j] ?? ""
-            });
-          }
-        }
-
-        if (bancoOriginal.length === 0) {
-          statusEl.className = "status-banner error";
-          statusEl.textContent = "El banco de preguntas de este tema está vacío.";
-          return;
-        }
-
-        colaPreguntas = [];
-        statusEl.className = "status-banner ready";
-        statusEl.textContent = "✔ Tema listo: " + nombreCarpeta + " (" + bancoOriginal.length + " preguntas cargadas)";
-        btnStart.disabled = false;
       } catch (err) {
+        const esLocal = window.location.protocol === "file:";
         statusEl.className = "status-banner error";
-        statusEl.textContent = "Error de red al intentar cargar la carpeta del tema.";
+        if (esLocal) {
+          statusEl.innerHTML = "<strong>Modo archivo local detectado:</strong> Tu navegador bloquea la lectura automática de carpetas cuando abres el HTML con doble clic desde el disco duro (funcionará automáticamente en cuanto lo subas a un servidor web o a GitHub Pages).";
+          document.getElementById("localFallbackText").textContent = "Para probar ahora en local, selecciona manualmente la carpeta "" + nombreCarpeta + "":";
+          document.getElementById("localFallback").style.display = "block";
+        } else {
+          statusEl.innerHTML = "<strong>Error al cargar el tema "" + nombreCarpeta + "":</strong> " + err.message + "<br><small>Comprueba que la carpeta <code>" + nombreCarpeta + "/</code> está subida al servidor junto a <code>index.html</code> y contiene PREGUN, PREGUN.COP, RESPUES y RESPUES.COP.</small>";
+        }
       }
     }
+
+    document.getElementById("folderPickerFallback").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let fP = null, fPC = null, fR = null, fRC = null;
+      for (const f of files) {
+        const n = f.name.toUpperCase();
+        if (n === "PREGUN" || (n.startsWith("PREGUN") && !n.endsWith(".COP"))) fP = f;
+        else if (n === "PREGUN.COP" || (n.startsWith("PREGUN") && n.endsWith(".COP"))) fPC = f;
+        else if (n === "RESPUES" || (n.startsWith("RESPUES") && !n.endsWith(".COP"))) fR = f;
+        else if (n === "RESPUES.COP" || (n.startsWith("RESPUES") && n.endsWith(".COP"))) fRC = f;
+      }
+      const statusEl = document.getElementById("online-status");
+      if (!fP || !fPC || !fR || !fRC) {
+        statusEl.className = "status-banner error";
+        statusEl.textContent = "La carpeta seleccionada no contiene los 4 ficheros (PREGUN, PREGUN.COP, RESPUES y RESPUES.COP).";
+        return;
+      }
+      try {
+        const [bP, bPC, bR, bRC] = await Promise.all([fP.arrayBuffer(), fPC.arrayBuffer(), fR.arrayBuffer(), fRC.arrayBuffer()]);
+        const nombreCarpeta = files[0].webkitRelativePath ? files[0].webkitRelativePath.split("/")[0] : document.getElementById("topicSelect").value;
+        procesarBuffersTema(nombreCarpeta, bP, bPC, bR, bRC);
+      } catch (err) {
+        statusEl.className = "status-banner error";
+        statusEl.textContent = err.message;
+      }
+    });
 
     window.addEventListener("DOMContentLoaded", inicializarSelectorTemas);
 
